@@ -30,6 +30,7 @@ theme:
     - navigation.instant.progress
     - navigation.tabs
     - navigation.path
+    - content.code.copy
 plugins:
   - search
   - mkapi
@@ -38,6 +39,8 @@ markdown_extensions:
   - attr_list
   - admonition
   - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
   - pymdownx.superfences
   - toc:
       permalink: "#"
