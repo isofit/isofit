@@ -1,106 +1,104 @@
 # Installation
 
-## Conda-Forge (Recommended)
+=== "Conda-Forge (Recommended)"
 
-Recommended approach!
+    New environment:
 
-New environment:
+    ```
+    $ mamba create -n isofit_env -c conda-forge isofit
+    $ mamba activate isofit_env
+    ```
 
-```
-$ mamba create -n isofit_env -c conda-forge isofit
-$ mamba activate isofit_env
-```
+    or
 
-or
+    ```
+    $ conda create -n isofit_env -c conda-forge isofit
+    $ conda activate isofit_env
+    ```
 
-```
-$ conda create -n isofit_env -c conda-forge isofit
-$ conda activate isofit_env
-```
+    Within an existing environment:
 
-Within an existing environment:
+    ```
+    $ mamba install -c conda-forge isofit
+    ```
 
-```
-$ mamba install -c conda-forge isofit
-```
+    or
 
-or
+    ```
+    $ conda install -c conda-forge isofit
+    ```
 
-```
-$ conda install -c conda-forge isofit
-```
+=== "PyPI (`pip`)"
 
-## PyPI (`pip`)
+    ???+ warning
 
-???+ warning
+        The commands below use ``$ pip``, however `$ python -m pip` is often a safer choice. It is possible for the `pip` executable to point to a different version of Python than the `python` executable. Using `python -m pip` at least ensures that the package is installed against the Python interpreter in use. The issue is further compounded on systems that also have `python3` and `pip3` executables, or executables for specific versions of Python like `python3.11` and `pip3.11`.
 
-    The commands below use ``$ pip``, however `$ python -m pip` is often a safer choice. It is possible for the `pip` executable to point to a different version of Python than the `python` executable. Using `python -m pip` at least ensures that the package is installed against the Python interpreter in use. The issue is further compounded on systems that also have `python3` and `pip3` executables, or executables for specific versions of Python like `python3.11` and `pip3.11`.
+    ISOFIT can be installed from the [Python Package Index](https://pypi.org/project/isofit/) with:
 
-ISOFIT can be installed from the [Python Package Index](https://pypi.org/project/isofit/) with:
+    ```
+    $ pip install isofit
+    ```
 
-```
-$ pip install isofit
-```
+    In order to support a wide variety of environments, ISOFIT does not overly constrain its dependencies, however this means that in some cases `pip` can take a very long time to resolve ISOFIT's dependency tree. Some users may need to provide constraints for specific packages, or install ISOFIT last.
+    `pip` also supports installing from a remote git repository – this installs against the `main` branch:
 
-In order to support a wide variety of environments, ISOFIT does not overly constrain its dependencies, however this means that in some cases `pip` can take a very long time to resolve ISOFIT's dependency tree. Some users may need to provide constraints for specific packages, or install ISOFIT last.
-`pip` also supports installing from a remote git repository – this installs against the `main` branch:
+    ```
+    $ pip install "git+https://github.com/isofit/isofit.git@main"
+    ```
 
-```
-$ pip install "git+https://github.com/isofit/isofit.git@main"
-```
+=== "Manual (GitHub)"
 
-## Manual (GitHub)
+    **Mamba**
 
-### Mamba
+    We recommend using [Mamba](https://mamba.readthedocs.io/en/latest/) to create a virtual environment:
 
-We recommend using [Mamba](https://mamba.readthedocs.io/en/latest/) to create a virtual environment:
+    ```
+    $ git clone https://github.com/isofit/isofit
+    $ mamba env create -f isofit/recipe/isofit.yml
+    $ mamba activate isofit_env
+    $ pip install -e ./isofit
+    ```
 
-```
-$ git clone https://github.com/isofit/isofit
-$ mamba env create -f isofit/recipe/isofit.yml
-$ mamba activate isofit_env
-$ pip install -e ./isofit
-```
+    Developers may need to install additional packages provided by alternative YAML files in the `recipe` directory:
 
-Developers may need to install additional packages provided by alternative YAML files in the `recipe` directory:
+    ```
+    $ mamba install --name isofit_env --file ISOFIT/recipe/docker.yml
+    ```
 
-```
-$ mamba install --name isofit_env --file ISOFIT/recipe/docker.yml
-```
+    **uv**
 
-### uv
+    Alternatively, you may also use [uv](https://github.com/astral-sh/uv) for installing ISOFIT from source:
 
-Alternatively, you may also use [uv](https://github.com/astral-sh/uv) for installing ISOFIT from source:
+    ```
+    $ uv sync
+    ```
 
-```
-$ uv sync
-```
+    The above command will install the default python version and pinned packages that are confirmed to be working with ISOFIT. Once installed, the CLI can be accessed via `uv run`:
 
-The above command will install the default python version and pinned packages that are confirmed to be working with ISOFIT. Once installed, the CLI can be accessed via `uv run`:
+    ```
+    $ uv run isofit --help
+    ```
 
-```
-$ uv run isofit --help
-```
+    Alternatively, activate the virtual environment to skip the `uv run` command:
 
-Alternatively, activate the virtual environment to skip the `uv run` command:
+    ```
+    $ source .venv/bin/activate
+    $ isofit --help
+    ```
 
-```
-$ source .venv/bin/activate
-$ isofit --help
-```
+    For additional packages, such as those required for development:
 
-For additional packages, such as those required for development:
+    ```
+    $ uv sync --extra dev
+    ```
 
-```
-$ uv sync --extra dev
-```
+    Advanced users may switch python versions via:
 
-Advanced users may switch python versions via:
-
-```
-$ uv python pin 3.13
-$ uv sync
-```
+    ```
+    $ uv python pin 3.13
+    $ uv sync
+    ```
 
 # Downloading Extra Files
 
@@ -114,54 +112,54 @@ Once ISOFIT is installed, the CLI provides an easy way to download additional fi
 
 Depending on the selected RTM, specific environment variables pointing to the RTM's base directory have to be set prior to running ISOFIT. In the following, general instructions on how to set these variables on MacOS, Linux and Windows are provided.
 
-## MacOS
+=== "MacOS"
 
-Most MacOS systems load environment variables from the user's .bash_profile configuration file. Open this file with your preferred text editor, such as vim:
+    Most MacOS systems load environment variables from the user's .bash_profile configuration file. Open this file with your preferred text editor, such as vim:
 
-```
-$ vim ~/.bash_profile
-```
+    ```
+    $ vim ~/.bash_profile
+    ```
 
-Add this line to your .bash_profile:
+    Add this line to your .bash_profile:
 
-```
-$ export VARIABLE_NAME=DIRECTORY (use your actual path)
-```
+    ```
+    $ export VARIABLE_NAME=DIRECTORY (use your actual path)
+    ```
 
-Save your changes and run:
+    Save your changes and run:
 
-```
-$ source ~/.bash_profile
-```
+    ```
+    $ source ~/.bash_profile
+    ```
 
-## Linux
+=== "Linux"
 
-Most Linux profiles use either bash or csh/tcsh shells.  These shells load environment variables from the user's .bashrc or .cshrc configuration files.
+    Most Linux profiles use either bash or csh/tcsh shells.  These shells load environment variables from the user's .bashrc or .cshrc configuration files.
 
-### BASH
+    **BASH**
 
-Add this parameter to the .bashrc (see MacOS description):
+    Add this parameter to the .bashrc (see MacOS description):
 
-```
-$ export VARIABLE_NAME=DIRECTORY (use your actual path)
-```
+    ```
+    $ export VARIABLE_NAME=DIRECTORY (use your actual path)
+    ```
 
-### T/CSH
+    **T/CSH**
 
-Add this parameter to the .cshrc (see MacOS description):
+    Add this parameter to the .cshrc (see MacOS description):
 
-```
-$ setenv VARIABLE_NAME=DIRECTORY (use your actual path)
-```
+    ```
+    $ setenv VARIABLE_NAME=DIRECTORY (use your actual path)
+    ```
 
-## Windows
+=== "Windows"
 
-Using a command prompt, type one of the following:
+    Using a command prompt, type one of the following:
 
-```
-$ setx /M VARIABLE_NAME "DIRECTORY" (use your actual path)
-$ setx VARIABLE_NAME "DIRECTORY" (use your actual path)
-```
+    ```
+    $ setx /M VARIABLE_NAME "DIRECTORY" (use your actual path)
+    $ setx VARIABLE_NAME "DIRECTORY" (use your actual path)
+    ```
 
 # ISOFIT variables
 
