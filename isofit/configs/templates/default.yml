@@ -243,8 +243,11 @@ vsmartmom:
         architecture: "CPU()"
         float_type: "Float64"
         wl_resolutions:
-          - [340.0, 1200.0, 20.0]
-          - [1200.0, 2510.0, 10.0]
+          - [340.0, 680.0, 15.0]
+          - [680.0, 1080.0, 0.50]
+          - [1080.0, 1351.0, 0.25]
+          - [1351.0, 2510.0, 0.10]
+
         template_file: null
 
 kernelflows:
