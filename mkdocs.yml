@@ -30,6 +30,10 @@ theme:
     - navigation.instant.progress
     - navigation.tabs
     - navigation.path
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
     - content.code.copy
 plugins:
   - search
@@ -42,6 +46,8 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - toc:
       permalink: "#"
 extra_css:
