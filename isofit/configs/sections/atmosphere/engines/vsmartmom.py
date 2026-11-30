@@ -100,8 +100,10 @@ class VSmartMomConfig(SectionModel):
 
     wl_resolutions: list[tuple[float, float, float]] = Field(
         default=[
-            (340.0, 1200.0, 20.0),
-            (1200.0, 2510.0, 10.0),
+            (340.0, 680.0, 15.0),
+            (680.0, 1080.0, 0.50),
+            (1080.0, 1351.0, 0.25),
+            (1351.0, 2510.0, 0.10),
         ],
         description="List of tuples defining spectral resolutions (start_wl_nm, end_wl_nm, wn_res_cm_1)",
         examples=[
