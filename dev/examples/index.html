@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -113,7 +113,7 @@
 
   
 
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="ISOFIT" class="md-header__button md-logo" aria-label="ISOFIT" data-md-component="logo">
       
@@ -208,6 +208,8 @@
         </button>
       </nav>
       
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -238,13 +240,210 @@
     
   </nav>
   
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting_started/installation/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../extra_downloads/data/" class="md-tabs__link">
+          
+  
+  
+  Extra Downloads
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://isofit.github.io/isofit-tutorials" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../docker/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Docker
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../information/bibliography/" class="md-tabs__link">
+          
+  
+  
+  Information
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../developers/contributing/" class="md-tabs__link">
+          
+  
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api/isofit/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
 </header>
     
     <div class="md-container" data-md-component="container">
       
       
-        
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -258,8 +457,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="ISOFIT" class="md-nav__button md-logo" aria-label="ISOFIT" data-md-component="logo">
       
@@ -321,14 +522,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
@@ -489,14 +691,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
@@ -604,6 +807,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -646,6 +851,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -654,18 +861,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#running-isofit-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Running ISOFIT Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Running ISOFIT Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -675,8 +870,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#available-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -686,8 +881,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -725,8 +920,8 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#execution-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -735,70 +930,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Execution Methods">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#method-1-direct-execution-linuxmacos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 1: Direct Execution (Linux/macOS)
-      
-    </span>
-  </a>
-  
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#method-1b-direct-execution-windows-powershell" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Method 1b: Direct Execution (Windows PowerShell)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-2-using-python-all-platforms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 2: Using Python (All Platforms)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-3-docker-all-platforms-recommended" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 3: Docker (All Platforms, Recommended)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-4-jupyter-notebooks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 4: Jupyter Notebooks
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#windows-specific-guidance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -818,67 +952,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Important Note for Windows Users">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#option-a-use-git-bash-recommended-for-development" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option A: Use Git Bash (Recommended for Development)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-b-use-python-scripts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option B: Use Python Scripts
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-c-use-windows-subsystem-for-linux-wsl2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option C: Use Windows Subsystem for Linux (WSL2)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-d-use-powershell-directly" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option D: Use PowerShell Directly
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-f-docker-containerized-execution" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option F: Docker (Containerized Execution)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -908,8 +981,8 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#environment-variables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -919,8 +992,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#running-multiple-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -930,8 +1003,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -939,11 +1012,6 @@
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1019,14 +1087,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
@@ -1131,14 +1200,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
@@ -1299,14 +1369,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
@@ -1348,14 +1419,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
         
           
           <label class="md-nav__link" for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
@@ -1401,7 +1473,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit
   
 
     
@@ -1425,14 +1497,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_2" id="__nav_9_1_2_label" tabindex="0">
@@ -1478,7 +1551,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.atmosphere
   
 
     
@@ -1502,14 +1575,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_2_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_2_2" id="__nav_9_1_2_2_label" tabindex="0">
@@ -1555,7 +1629,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.atmosphere.engines
   
 
     
@@ -1583,7 +1657,7 @@
   <span class="md-ellipsis">
     
   
-    Kernel flows
+    isofit.atmosphere.engines.kernel_flows
   
 
     
@@ -1611,7 +1685,7 @@
   <span class="md-ellipsis">
     
   
-    Libradtran
+    isofit.atmosphere.engines.libradtran
   
 
     
@@ -1639,7 +1713,7 @@
   <span class="md-ellipsis">
     
   
-    Modtran
+    isofit.atmosphere.engines.modtran
   
 
     
@@ -1667,7 +1741,7 @@
   <span class="md-ellipsis">
     
   
-    sRTMnet
+    isofit.atmosphere.engines.sRTMnet
   
 
     
@@ -1695,7 +1769,7 @@
   <span class="md-ellipsis">
     
   
-    Six s
+    isofit.atmosphere.engines.six_s
   
 
     
@@ -1731,7 +1805,7 @@
   <span class="md-ellipsis">
     
   
-    Atmosphere
+    isofit.atmosphere.atmosphere
   
 
     
@@ -1763,14 +1837,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_3" >
         
           
           <label class="md-nav__link" for="__nav_9_1_3" id="__nav_9_1_3_label" tabindex="0">
@@ -1816,7 +1891,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.configs
   
 
     
@@ -1840,14 +1915,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_3_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_3_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_3_2" id="__nav_9_1_3_2_label" tabindex="0">
@@ -1893,7 +1969,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.configs.sections
   
 
     
@@ -1917,14 +1993,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_3_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_3_2_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_3_2_2" id="__nav_9_1_3_2_2_label" tabindex="0">
@@ -1970,7 +2047,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.configs.sections.atmosphere
   
 
     
@@ -1994,14 +2071,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_3_2_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_3_2_2_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_3_2_2_2" id="__nav_9_1_3_2_2_2_label" tabindex="0">
@@ -2047,7 +2125,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.configs.sections.atmosphere.engines
   
 
     
@@ -2075,7 +2153,7 @@
   <span class="md-ellipsis">
     
   
-    Kernelflows
+    isofit.configs.sections.atmosphere.engines.kernelflows
   
 
     
@@ -2103,7 +2181,7 @@
   <span class="md-ellipsis">
     
   
-    Libradtran
+    isofit.configs.sections.atmosphere.engines.libradtran
   
 
     
@@ -2131,7 +2209,7 @@
   <span class="md-ellipsis">
     
   
-    Modtran
+    isofit.configs.sections.atmosphere.engines.modtran
   
 
     
@@ -2159,7 +2237,7 @@
   <span class="md-ellipsis">
     
   
-    Prebuilt
+    isofit.configs.sections.atmosphere.engines.prebuilt
   
 
     
@@ -2187,7 +2265,7 @@
   <span class="md-ellipsis">
     
   
-    Sixs
+    isofit.configs.sections.atmosphere.engines.sixs
   
 
     
@@ -2215,7 +2293,7 @@
   <span class="md-ellipsis">
     
   
-    Srtmnet
+    isofit.configs.sections.atmosphere.engines.srtmnet
   
 
     
@@ -2251,7 +2329,7 @@
   <span class="md-ellipsis">
     
   
-    Atmosphere
+    isofit.configs.sections.atmosphere.atmosphere
   
 
     
@@ -2279,7 +2357,7 @@
   <span class="md-ellipsis">
     
   
-    Statevector
+    isofit.configs.sections.atmosphere.statevector
   
 
     
@@ -2315,7 +2393,7 @@
   <span class="md-ellipsis">
     
   
-    Forward model
+    isofit.configs.sections.forward_model
   
 
     
@@ -2343,7 +2421,7 @@
   <span class="md-ellipsis">
     
   
-    Implementation
+    isofit.configs.sections.implementation
   
 
     
@@ -2371,7 +2449,7 @@
   <span class="md-ellipsis">
     
   
-    Instrument
+    isofit.configs.sections.instrument
   
 
     
@@ -2399,7 +2477,7 @@
   <span class="md-ellipsis">
     
   
-    Inversion
+    isofit.configs.sections.inversion
   
 
     
@@ -2427,7 +2505,7 @@
   <span class="md-ellipsis">
     
   
-    Io
+    isofit.configs.sections.io
   
 
     
@@ -2455,7 +2533,7 @@
   <span class="md-ellipsis">
     
   
-    Statevector
+    isofit.configs.sections.statevector
   
 
     
@@ -2483,7 +2561,7 @@
   <span class="md-ellipsis">
     
   
-    Surface
+    isofit.configs.sections.surface
   
 
     
@@ -2515,14 +2593,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_3_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_3_3" >
         
           
           <label class="md-nav__link" for="__nav_9_1_3_3" id="__nav_9_1_3_3_label" tabindex="0">
@@ -2568,7 +2647,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.configs.utils
   
 
     
@@ -2592,14 +2671,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_3_3_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_3_3_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_3_3_2" id="__nav_9_1_3_3_2_label" tabindex="0">
@@ -2645,7 +2725,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.configs.utils.interpolate
   
 
     
@@ -2673,7 +2753,7 @@
   <span class="md-ellipsis">
     
   
-    Cli
+    isofit.configs.utils.interpolate.cli
   
 
     
@@ -2701,7 +2781,7 @@
   <span class="md-ellipsis">
     
   
-    Common
+    isofit.configs.utils.interpolate.common
   
 
     
@@ -2729,7 +2809,7 @@
   <span class="md-ellipsis">
     
   
-    Inherit
+    isofit.configs.utils.interpolate.inherit
   
 
     
@@ -2757,7 +2837,7 @@
   <span class="md-ellipsis">
     
   
-    Load
+    isofit.configs.utils.interpolate.load
   
 
     
@@ -2785,7 +2865,7 @@
   <span class="md-ellipsis">
     
   
-    Overrides
+    isofit.configs.utils.interpolate.overrides
   
 
     
@@ -2813,7 +2893,7 @@
   <span class="md-ellipsis">
     
   
-    Resolve
+    isofit.configs.utils.interpolate.resolve
   
 
     
@@ -2849,7 +2929,7 @@
   <span class="md-ellipsis">
     
   
-    Accessors
+    isofit.configs.utils.accessors
   
 
     
@@ -2885,7 +2965,7 @@
   <span class="md-ellipsis">
     
   
-    Base
+    isofit.configs.base
   
 
     
@@ -2913,7 +2993,7 @@
   <span class="md-ellipsis">
     
   
-    Config
+    isofit.configs.config
   
 
     
@@ -2941,7 +3021,7 @@
   <span class="md-ellipsis">
     
   
-    Legacy
+    isofit.configs.legacy
   
 
     
@@ -2969,7 +3049,7 @@
   <span class="md-ellipsis">
     
   
-    Loader
+    isofit.configs.loader
   
 
     
@@ -3001,14 +3081,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_4" >
         
           
           <label class="md-nav__link" for="__nav_9_1_4" id="__nav_9_1_4_label" tabindex="0">
@@ -3054,7 +3135,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.core
   
 
     
@@ -3082,7 +3163,7 @@
   <span class="md-ellipsis">
     
   
-    Common
+    isofit.core.common
   
 
     
@@ -3110,7 +3191,7 @@
   <span class="md-ellipsis">
     
   
-    Fileio
+    isofit.core.fileio
   
 
     
@@ -3138,7 +3219,7 @@
   <span class="md-ellipsis">
     
   
-    Forward
+    isofit.core.forward
   
 
     
@@ -3166,7 +3247,7 @@
   <span class="md-ellipsis">
     
   
-    Geometry
+    isofit.core.geometry
   
 
     
@@ -3194,7 +3275,7 @@
   <span class="md-ellipsis">
     
   
-    Instrument
+    isofit.core.instrument
   
 
     
@@ -3222,7 +3303,7 @@
   <span class="md-ellipsis">
     
   
-    Isofit
+    isofit.core.isofit
   
 
     
@@ -3250,7 +3331,7 @@
   <span class="md-ellipsis">
     
   
-    Multistate
+    isofit.core.multistate
   
 
     
@@ -3278,7 +3359,7 @@
   <span class="md-ellipsis">
     
   
-    Units
+    isofit.core.units
   
 
     
@@ -3310,14 +3391,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_5" >
         
           
           <label class="md-nav__link" for="__nav_9_1_5" id="__nav_9_1_5_label" tabindex="0">
@@ -3363,7 +3445,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.data
   
 
     
@@ -3387,14 +3469,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_5_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_5_2" id="__nav_9_1_5_2_label" tabindex="0">
@@ -3440,7 +3523,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.data.cli
   
 
     
@@ -3468,7 +3551,7 @@
   <span class="md-ellipsis">
     
   
-    Data
+    isofit.data.cli.data
   
 
     
@@ -3496,7 +3579,7 @@
   <span class="md-ellipsis">
     
   
-    Examples
+    isofit.data.cli.examples
   
 
     
@@ -3524,7 +3607,7 @@
   <span class="md-ellipsis">
     
   
-    Isoplots
+    isofit.data.cli.isoplots
   
 
     
@@ -3552,7 +3635,7 @@
   <span class="md-ellipsis">
     
   
-    Libradtran
+    isofit.data.cli.libradtran
   
 
     
@@ -3580,7 +3663,7 @@
   <span class="md-ellipsis">
     
   
-    Sixs
+    isofit.data.cli.sixs
   
 
     
@@ -3608,7 +3691,7 @@
   <span class="md-ellipsis">
     
   
-    Srtmnet
+    isofit.data.cli.srtmnet
   
 
     
@@ -3636,7 +3719,7 @@
   <span class="md-ellipsis">
     
   
-    Surface
+    isofit.data.cli.surface
   
 
     
@@ -3664,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-    Windows
+    isofit.data.cli.windows
   
 
     
@@ -3700,7 +3783,7 @@
   <span class="md-ellipsis">
     
   
-    Build examples
+    isofit.data.build_examples
   
 
     
@@ -3728,7 +3811,7 @@
   <span class="md-ellipsis">
     
   
-    Dev
+    isofit.data.dev
   
 
     
@@ -3756,7 +3839,7 @@
   <span class="md-ellipsis">
     
   
-    Download
+    isofit.data.download
   
 
     
@@ -3784,7 +3867,7 @@
   <span class="md-ellipsis">
     
   
-    Ini
+    isofit.data.ini
   
 
     
@@ -3812,7 +3895,7 @@
   <span class="md-ellipsis">
     
   
-    Shared
+    isofit.data.shared
   
 
     
@@ -3840,7 +3923,7 @@
   <span class="md-ellipsis">
     
   
-    Validate
+    isofit.data.validate
   
 
     
@@ -3872,14 +3955,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_6" >
         
           
           <label class="md-nav__link" for="__nav_9_1_6" id="__nav_9_1_6_label" tabindex="0">
@@ -3925,7 +4009,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.debug
   
 
     
@@ -3953,7 +4037,7 @@
   <span class="md-ellipsis">
     
   
-    Ray bypass
+    isofit.debug.ray_bypass
   
 
     
@@ -3981,7 +4065,7 @@
   <span class="md-ellipsis">
     
   
-    Resource tracker
+    isofit.debug.resource_tracker
   
 
     
@@ -4013,14 +4097,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_7" >
         
           
           <label class="md-nav__link" for="__nav_9_1_7" id="__nav_9_1_7_label" tabindex="0">
@@ -4066,7 +4151,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.inversion
   
 
     
@@ -4094,7 +4179,7 @@
   <span class="md-ellipsis">
     
   
-    Inverse
+    isofit.inversion.inverse
   
 
     
@@ -4122,7 +4207,7 @@
   <span class="md-ellipsis">
     
   
-    Inverse mcmc
+    isofit.inversion.inverse_mcmc
   
 
     
@@ -4150,7 +4235,7 @@
   <span class="md-ellipsis">
     
   
-    Inverse simple
+    isofit.inversion.inverse_simple
   
 
     
@@ -4182,14 +4267,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_8" >
         
           
           <label class="md-nav__link" for="__nav_9_1_8" id="__nav_9_1_8_label" tabindex="0">
@@ -4235,7 +4321,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.luts
   
 
     
@@ -4259,14 +4345,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_8_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_8_2" >
         
           
           <label class="md-nav__link" for="__nav_9_1_8_2" id="__nav_9_1_8_2_label" tabindex="0">
@@ -4312,7 +4399,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.luts.stores
   
 
     
@@ -4340,7 +4427,7 @@
   <span class="md-ellipsis">
     
   
-    Netcdf
+    isofit.luts.stores.netcdf
   
 
     
@@ -4368,7 +4455,7 @@
   <span class="md-ellipsis">
     
   
-    Zarr
+    isofit.luts.stores.zarr
   
 
     
@@ -4404,7 +4491,7 @@
   <span class="md-ellipsis">
     
   
-    Reader
+    isofit.luts.reader
   
 
     
@@ -4432,7 +4519,7 @@
   <span class="md-ellipsis">
     
   
-    Writer
+    isofit.luts.writer
   
 
     
@@ -4464,14 +4551,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_9" >
         
           
           <label class="md-nav__link" for="__nav_9_1_9" id="__nav_9_1_9_label" tabindex="0">
@@ -4517,7 +4605,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.surface
   
 
     
@@ -4545,7 +4633,7 @@
   <span class="md-ellipsis">
     
   
-    Surface
+    isofit.surface.surface
   
 
     
@@ -4573,7 +4661,7 @@
   <span class="md-ellipsis">
     
   
-    Surface glint model
+    isofit.surface.surface_glint_model
   
 
     
@@ -4601,7 +4689,7 @@
   <span class="md-ellipsis">
     
   
-    Surface lut
+    isofit.surface.surface_lut
   
 
     
@@ -4629,7 +4717,7 @@
   <span class="md-ellipsis">
     
   
-    Surface multicomp
+    isofit.surface.surface_multicomp
   
 
     
@@ -4657,7 +4745,7 @@
   <span class="md-ellipsis">
     
   
-    Surface thermal
+    isofit.surface.surface_thermal
   
 
     
@@ -4689,14 +4777,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_10" >
         
           
           <label class="md-nav__link" for="__nav_9_1_10" id="__nav_9_1_10_label" tabindex="0">
@@ -4742,7 +4831,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.test
   
 
     
@@ -4770,7 +4859,7 @@
   <span class="md-ellipsis">
     
   
-    Conftest
+    isofit.test.conftest
   
 
     
@@ -4798,7 +4887,7 @@
   <span class="md-ellipsis">
     
   
-    Test cli
+    isofit.test.test_cli
   
 
     
@@ -4826,7 +4915,7 @@
   <span class="md-ellipsis">
     
   
-    Test cli machinery
+    isofit.test.test_cli_machinery
   
 
     
@@ -4854,7 +4943,7 @@
   <span class="md-ellipsis">
     
   
-    Test common
+    isofit.test.test_common
   
 
     
@@ -4882,7 +4971,7 @@
   <span class="md-ellipsis">
     
   
-    Test configs
+    isofit.test.test_configs
   
 
     
@@ -4910,7 +4999,7 @@
   <span class="md-ellipsis">
     
   
-    Test env
+    isofit.test.test_env
   
 
     
@@ -4938,7 +5027,7 @@
   <span class="md-ellipsis">
     
   
-    Test examples
+    isofit.test.test_examples
   
 
     
@@ -4966,7 +5055,7 @@
   <span class="md-ellipsis">
     
   
-    Test fileio
+    isofit.test.test_fileio
   
 
     
@@ -4994,7 +5083,7 @@
   <span class="md-ellipsis">
     
   
-    Test forward
+    isofit.test.test_forward
   
 
     
@@ -5022,7 +5111,7 @@
   <span class="md-ellipsis">
     
   
-    Test geometry
+    isofit.test.test_geometry
   
 
     
@@ -5050,7 +5139,7 @@
   <span class="md-ellipsis">
     
   
-    Test instrument
+    isofit.test.test_instrument
   
 
     
@@ -5078,7 +5167,7 @@
   <span class="md-ellipsis">
     
   
-    Test interpolate
+    isofit.test.test_interpolate
   
 
     
@@ -5106,7 +5195,7 @@
   <span class="md-ellipsis">
     
   
-    Test inverse
+    isofit.test.test_inverse
   
 
     
@@ -5134,7 +5223,7 @@
   <span class="md-ellipsis">
     
   
-    Test lut
+    isofit.test.test_lut
   
 
     
@@ -5162,7 +5251,7 @@
   <span class="md-ellipsis">
     
   
-    Test ray bypass
+    isofit.test.test_ray_bypass
   
 
     
@@ -5190,7 +5279,7 @@
   <span class="md-ellipsis">
     
   
-    Test template construction
+    isofit.test.test_template_construction
   
 
     
@@ -5222,14 +5311,15 @@
     
     
     
+      
+      
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
         
         
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9_1_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1_11" >
         
           
           <label class="md-nav__link" for="__nav_9_1_11" id="__nav_9_1_11_label" tabindex="0">
@@ -5275,7 +5365,7 @@
   <span class="md-ellipsis">
     
   
-    Index
+    isofit.utils
   
 
     
@@ -5303,7 +5393,7 @@
   <span class="md-ellipsis">
     
   
-    Adjacency
+    isofit.utils.adjacency
   
 
     
@@ -5331,7 +5421,7 @@
   <span class="md-ellipsis">
     
   
-    Algebraic line
+    isofit.utils.algebraic_line
   
 
     
@@ -5359,7 +5449,7 @@
   <span class="md-ellipsis">
     
   
-    Analytical line
+    isofit.utils.analytical_line
   
 
     
@@ -5387,7 +5477,7 @@
   <span class="md-ellipsis">
     
   
-    Apply oe
+    isofit.utils.apply_oe
   
 
     
@@ -5415,7 +5505,7 @@
   <span class="md-ellipsis">
     
   
-    Atm interpolation
+    isofit.utils.atm_interpolation
   
 
     
@@ -5443,7 +5533,7 @@
   <span class="md-ellipsis">
     
   
-    Convert 6s to srtmnet
+    isofit.utils.convert_6s_to_srtmnet
   
 
     
@@ -5471,7 +5561,7 @@
   <span class="md-ellipsis">
     
   
-    Empirical line
+    isofit.utils.empirical_line
   
 
     
@@ -5499,7 +5589,7 @@
   <span class="md-ellipsis">
     
   
-    Ewt from reflectance
+    isofit.utils.ewt_from_reflectance
   
 
     
@@ -5527,7 +5617,7 @@
   <span class="md-ellipsis">
     
   
-    Extractions
+    isofit.utils.extractions
   
 
     
@@ -5555,7 +5645,7 @@
   <span class="md-ellipsis">
     
   
-    Generate noise
+    isofit.utils.generate_noise
   
 
     
@@ -5583,7 +5673,7 @@
   <span class="md-ellipsis">
     
   
-    Instrument model
+    isofit.utils.instrument_model
   
 
     
@@ -5611,7 +5701,7 @@
   <span class="md-ellipsis">
     
   
-    Interpolate spectra
+    isofit.utils.interpolate_spectra
   
 
     
@@ -5639,7 +5729,7 @@
   <span class="md-ellipsis">
     
   
-    Multicomponent classification
+    isofit.utils.multicomponent_classification
   
 
     
@@ -5667,7 +5757,7 @@
   <span class="md-ellipsis">
     
   
-    Reconstruct
+    isofit.utils.reconstruct
   
 
     
@@ -5695,7 +5785,7 @@
   <span class="md-ellipsis">
     
   
-    Reducers
+    isofit.utils.reducers
   
 
     
@@ -5723,7 +5813,7 @@
   <span class="md-ellipsis">
     
   
-    Segment
+    isofit.utils.segment
   
 
     
@@ -5751,7 +5841,7 @@
   <span class="md-ellipsis">
     
   
-    Skyview
+    isofit.utils.skyview
   
 
     
@@ -5779,7 +5869,7 @@
   <span class="md-ellipsis">
     
   
-    Surface model
+    isofit.utils.surface_model
   
 
     
@@ -5807,7 +5897,7 @@
   <span class="md-ellipsis">
     
   
-    Template construction
+    isofit.utils.template_construction
   
 
     
@@ -5835,7 +5925,7 @@
   <span class="md-ellipsis">
     
   
-    Wavelength cal
+    isofit.utils.wavelength_cal
   
 
     
@@ -5889,6 +5979,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -5897,18 +5989,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#running-isofit-examples" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Running ISOFIT Examples
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Running ISOFIT Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5918,8 +5998,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#available-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5929,8 +6009,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5968,8 +6048,8 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#execution-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5978,70 +6058,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Execution Methods">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#method-1-direct-execution-linuxmacos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 1: Direct Execution (Linux/macOS)
-      
-    </span>
-  </a>
-  
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#method-1b-direct-execution-windows-powershell" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Method 1b: Direct Execution (Windows PowerShell)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-2-using-python-all-platforms" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 2: Using Python (All Platforms)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-3-docker-all-platforms-recommended" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 3: Docker (All Platforms, Recommended)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#method-4-jupyter-notebooks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Method 4: Jupyter Notebooks
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#windows-specific-guidance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6061,67 +6080,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Important Note for Windows Users">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#option-a-use-git-bash-recommended-for-development" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option A: Use Git Bash (Recommended for Development)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-b-use-python-scripts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option B: Use Python Scripts
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-c-use-windows-subsystem-for-linux-wsl2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option C: Use Windows Subsystem for Linux (WSL2)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-d-use-powershell-directly" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option D: Use PowerShell Directly
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#option-f-docker-containerized-execution" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Option F: Docker (Containerized Execution)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -6151,8 +6109,8 @@
     </nav>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#environment-variables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6162,8 +6120,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#running-multiple-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6173,8 +6131,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6182,11 +6140,6 @@
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -6218,11 +6171,9 @@
   
 
 
-  <h1>Examples</h1>
-
-<h2 id="running-isofit-examples">Running ISOFIT Examples<a class="headerlink" href="#running-isofit-examples" title="Permanent link">#</a></h2>
+<h1 id="running-isofit-examples">Running ISOFIT Examples<a class="headerlink" href="#running-isofit-examples" title="Permanent link">#</a></h1>
 <p>ISOFIT includes a collection of examples that demonstrate how to use the software for various atmospheric correction tasks. These range from simple analytical examples to complex real-world scenarios. This guide explains how to obtain, set up, and execute these examples on your system.</p>
-<h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h3>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h2>
 <p>Before running any examples, ensure you have:</p>
 <ol>
 <li><strong>ISOFIT installed</strong> - See <a href="../getting_started/installation/">Installation</a> for setup instructions</li>
@@ -6233,7 +6184,7 @@
 <summary>Info</summary>
 <p>Examples will be available under <code>~/.isofit/examples/</code> after building. You can override this location using <code>isofit -p examples /your/custom/path</code> before downloading. Alternatively, use <code>isofit -b /path/to/store/downloads all</code> to download <code>all</code> extras to the specified <code>-b</code> path. See <a href="../extra_downloads/data/">Additional Data</a> for more.</p>
 </details>
-<h3 id="available-examples">Available Examples<a class="headerlink" href="#available-examples" title="Permanent link">#</a></h3>
+<h2 id="available-examples">Available Examples<a class="headerlink" href="#available-examples" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -6295,13 +6246,13 @@
 </tr>
 </tbody>
 </table>
-<h3 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">#</a></h3>
-<h4 id="1-find-your-examples">1. Find Your Examples<a class="headerlink" href="#1-find-your-examples" title="Permanent link">#</a></h4>
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">#</a></h2>
+<h3 id="1-find-your-examples">1. Find Your Examples<a class="headerlink" href="#1-find-your-examples" title="Permanent link">#</a></h3>
 <p>Locate where examples are installed:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </span>path<span class="w"> </span>examples<span class="k">)</span>
 ls
 </code></pre></div>
-<h4 id="2-run-an-example">2. Run an Example<a class="headerlink" href="#2-run-an-example" title="Permanent link">#</a></h4>
+<h3 id="2-run-an-example">2. Run an Example<a class="headerlink" href="#2-run-an-example" title="Permanent link">#</a></h3>
 <p>Navigate to an example directory and execute its script:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </span>path<span class="w"> </span>examples<span class="k">)</span>/image_cube/small
 bash<span class="w"> </span>default.sh
@@ -6309,8 +6260,10 @@ bash<span class="w"> </span>default.sh
 <p>Or, specify the full path:</p>
 <div class="highlight"><pre><span></span><code>bash<span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </span>path<span class="w"> </span>examples<span class="k">)</span>/image_cube/small/default.sh
 </code></pre></div>
-<h3 id="execution-methods">Execution Methods<a class="headerlink" href="#execution-methods" title="Permanent link">#</a></h3>
-<h4 id="method-1-direct-execution-linuxmacos">Method 1: Direct Execution (Linux/macOS)<a class="headerlink" href="#method-1-direct-execution-linuxmacos" title="Permanent link">#</a></h4>
+<h2 id="execution-methods">Execution Methods<a class="headerlink" href="#execution-methods" title="Permanent link">#</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Direct Execution (Linux/macOS)</label><label for="__tabbed_1_2">Direct Execution (Windows PowerShell)</label><label for="__tabbed_1_3">Using Python (All Platforms)</label><label for="__tabbed_1_4">Docker (All Platforms)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <p>Navigate to an example directory and execute the bash script:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/.isofit/examples/image_cube/small
 bash<span class="w"> </span>default.sh
@@ -6320,7 +6273,8 @@ bash<span class="w"> </span>default.sh
 <p>If you are using uv to manage your virtual environment, you can activate the environment via: <code>.venv/bin/activate</code></p>
 <p>This will make the <code>isofit</code> command always available which is needed for the scripts.</p>
 </details>
-<h4 id="method-1b-direct-execution-windows-powershell">Method 1b: Direct Execution (Windows PowerShell)<a class="headerlink" href="#method-1b-direct-execution-windows-powershell" title="Permanent link">#</a></h4>
+</div>
+<div class="tabbed-block">
 <p>Navigate to an example directory and execute the PowerShell script:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Users</span><span class="p">\</span><span class="n">YourName</span><span class="p">\.</span><span class="n">isofit</span><span class="p">\</span><span class="n">examples</span><span class="p">\</span><span class="n">image_cube</span><span class="p">\</span><span class="n">small</span>
 <span class="n">powershell</span> <span class="o">-File</span> <span class="k">default</span><span class="p">.</span><span class="n">ps1</span>
@@ -6333,36 +6287,39 @@ bash<span class="w"> </span>default.sh
 <p>If you are using uv to manage your virtual environment, you can activate the environment via: <code>.venv\Scripts\Activate.ps1</code></p>
 <p>This will make the <code>isofit</code> command always available which is needed for the scripts.</p>
 </details>
-<h4 id="method-2-using-python-all-platforms">Method 2: Using Python (All Platforms)<a class="headerlink" href="#method-2-using-python-all-platforms" title="Permanent link">#</a></h4>
+</div>
+<div class="tabbed-block">
 <p>Most examples also provide Python execution scripts:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/.isofit/examples/20151026_SantaMonica
 python<span class="w"> </span>run.py
 </code></pre></div>
-<h4 id="method-3-docker-all-platforms-recommended">Method 3: Docker (All Platforms, Recommended)<a class="headerlink" href="#method-3-docker-all-platforms-recommended" title="Permanent link">#</a></h4>
+</div>
+<div class="tabbed-block">
 <p>Docker provides a pre-configured environment with all dependencies. See <a href="../docker/">Docker</a> for detailed setup instructions.</p>
 <p>Quick example:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--shm-size<span class="o">=</span>16gb<span class="w"> </span>jammont/isofit<span class="w"> </span>bash<span class="w"> </span>examples/image_cube/small/analytical.sh
 </code></pre></div>
-<h4 id="method-4-jupyter-notebooks">Method 4: Jupyter Notebooks<a class="headerlink" href="#method-4-jupyter-notebooks" title="Permanent link">#</a></h4>
+<p><strong>Jupyter Notebooks</strong></p>
 <p>Launch Jupyter with:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--shm-size<span class="o">=</span>16gb<span class="w"> </span>-p<span class="w"> </span><span class="m">8888</span>:8888<span class="w"> </span>jammont/isofit
 </code></pre></div>
 <p>Then navigate to <code>http://localhost:8888</code> in your browser. See <a href="../docker/">Docker</a> for more details.</p>
-<h3 id="windows-specific-guidance">Windows-Specific Guidance<a class="headerlink" href="#windows-specific-guidance" title="Permanent link">#</a></h3>
+</div>
+</div>
+</div>
+<h2 id="windows-specific-guidance">Windows-Specific Guidance<a class="headerlink" href="#windows-specific-guidance" title="Permanent link">#</a></h2>
 <p>Windows users have several options for running ISOFIT examples. This section addresses common considerations and solutions.</p>
-<h4 id="important-note-for-windows-users">Important Note for Windows Users<a class="headerlink" href="#important-note-for-windows-users" title="Permanent link">#</a></h4>
+<h3 id="important-note-for-windows-users">Important Note for Windows Users<a class="headerlink" href="#important-note-for-windows-users" title="Permanent link">#</a></h3>
 <p>Bash scripts (<code>.sh</code> files) cannot be executed directly on Windows Command Prompt. You have several solutions:</p>
-<h5 id="option-a-use-git-bash-recommended-for-development">Option A: Use Git Bash (Recommended for Development)<a class="headerlink" href="#option-a-use-git-bash-recommended-for-development" title="Permanent link">#</a></h5>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:5"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Use Git Bash (Recommended for Development)</label><label for="__tabbed_2_2">Use Python Scripts</label><label for="__tabbed_2_3">Use Windows Subsystem for Linux (WSL2)</label><label for="__tabbed_2_4">Use PowerShell Directly</label><label for="__tabbed_2_5">Docker (Containerized Execution)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <p>If you have Git installed, you already have Git Bash available:</p>
-<ol>
-<li><strong>Via ISOFIT CLI</strong>:</li>
-</ol>
+<p><strong>Via ISOFIT CLI</strong></p>
 <div class="highlight"><pre><span></span><code>isofit<span class="w"> </span>dev<span class="w"> </span>bash
 </code></pre></div>
 <p>This launches a Git Bash terminal.</p>
-<ol>
-<li><strong>Manually</strong>:</li>
-</ol>
+<p><strong>Manually</strong></p>
 <p>Find <code>git-bash.exe</code> in your Git installation (typically <code>C:\Users\YourName\.isofit\windows\PortableGit\</code> if you downloaded it via <code>isofit download windows</code> or <code>isofit download all</code>)</p>
 <p>This terminal can be used to follow the Linux/MacOS instructions above.</p>
 <details class="warning" open="open">
@@ -6373,7 +6330,8 @@ python<span class="w"> </span>run.py
 <summary>Using uv</summary>
 <p>If your venv is Windows-formatted (eg. ".venv/Scripts" instead of ".venv/bin"), then to activate the environment within Git Bash is done differently: <code>source .venv/Scripts/activate</code></p>
 </details>
-<h5 id="option-b-use-python-scripts">Option B: Use Python Scripts<a class="headerlink" href="#option-b-use-python-scripts" title="Permanent link">#</a></h5>
+</div>
+<div class="tabbed-block">
 <p>Execute Python versions of the examples instead of bash scripts:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>C:<span class="se">\U</span>sers<span class="se">\Y</span>ourName<span class="se">\.</span>isofit<span class="se">\e</span>xamples<span class="se">\2</span>0151026_SantaMonica<span class="se">\r</span>un.py
 </code></pre></div>
@@ -6381,7 +6339,8 @@ python<span class="w"> </span>run.py
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>C:<span class="se">\U</span>sers<span class="se">\Y</span>ourName<span class="se">\.</span>isofit<span class="se">\e</span>xamples<span class="se">\2</span>0151026_SantaMonica
 python<span class="w"> </span>run.py
 </code></pre></div>
-<h5 id="option-c-use-windows-subsystem-for-linux-wsl2">Option C: Use Windows Subsystem for Linux (WSL2)<a class="headerlink" href="#option-c-use-windows-subsystem-for-linux-wsl2" title="Permanent link">#</a></h5>
+</div>
+<div class="tabbed-block">
 <p>For users wanting a native-like Linux experience:</p>
 <ol>
 <li>Install WSL2: https://docs.microsoft.com/en-us/windows/wsl/install</li>
@@ -6392,7 +6351,8 @@ python<span class="w"> </span>run.py
 <summary>Info</summary>
 <p>WSL2 provides superior performance and access to Linux-native tools. It's recommended for serious ISOFIT development on Windows, though no support is offered by the ISOFIT team.</p>
 </details>
-<h5 id="option-d-use-powershell-directly">Option D: Use PowerShell Directly<a class="headerlink" href="#option-d-use-powershell-directly" title="Permanent link">#</a></h5>
+</div>
+<div class="tabbed-block">
 <p>Windows PowerShell users can now execute <code>.ps1</code> scripts directly:</p>
 <div class="highlight"><pre><span></span><code><span class="c"># Navigate to example directory</span>
 <span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">Users</span><span class="p">\</span><span class="n">YourName</span><span class="p">\.</span><span class="n">isofit</span><span class="p">\</span><span class="n">examples</span><span class="p">\</span><span class="n">image_cube</span><span class="p">\</span><span class="n">small</span>
@@ -6404,12 +6364,16 @@ python<span class="w"> </span>run.py
 <div class="highlight"><pre><span></span><code><span class="n">powershell</span> <span class="o">-File</span> <span class="n">C</span><span class="p">:\</span><span class="n">Users</span><span class="p">\</span><span class="n">YourName</span><span class="p">\.</span><span class="n">isofit</span><span class="p">\</span><span class="n">examples</span><span class="p">\</span><span class="n">image_cube</span><span class="p">\</span><span class="n">small</span><span class="p">\</span><span class="k">default</span><span class="p">.</span><span class="n">ps1</span>
 </code></pre></div>
 <p>This is the most native Windows approach and doesn't require Git Bash or WSL2.</p>
-<h5 id="option-f-docker-containerized-execution">Option F: Docker (Containerized Execution)<a class="headerlink" href="#option-f-docker-containerized-execution" title="Permanent link">#</a></h5>
+</div>
+<div class="tabbed-block">
 <p>Docker Desktop for Windows provides the most reliable, isolated environment:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--shm-size<span class="o">=</span>16gb<span class="w"> </span>jammont/isofit<span class="w"> </span>bash<span class="w"> </span>examples/image_cube/small/default.sh
 </code></pre></div>
 <p>This is the most robust solution for Windows users, as it avoids shell compatibility issues entirely.</p>
-<h4 id="windows-path-configuration">Windows Path Configuration<a class="headerlink" href="#windows-path-configuration" title="Permanent link">#</a></h4>
+</div>
+</div>
+</div>
+<h3 id="windows-path-configuration">Windows Path Configuration<a class="headerlink" href="#windows-path-configuration" title="Permanent link">#</a></h3>
 <p>When running ISOFIT on Windows, path handling requires attention:</p>
 <p><strong>In batch/CMD files</strong>, use backslashes:
 <div class="highlight"><pre><span></span><code>isofit run C:\Users\YourName\.isofit\examples\config.json
@@ -6423,7 +6387,10 @@ python<span class="w"> </span>run.py
 <span class="c1"># or</span>
 <span class="n">path</span> <span class="o">=</span> <span class="s2">"C:/Users/YourName/.isofit/examples/config.json"</span>
 </code></pre></div></p>
-<h4 id="windows-example-complete-walkthrough">Windows Example: Complete Walkthrough<a class="headerlink" href="#windows-example-complete-walkthrough" title="Permanent link">#</a></h4>
+<h3 id="windows-example-complete-walkthrough">Windows Example: Complete Walkthrough<a class="headerlink" href="#windows-example-complete-walkthrough" title="Permanent link">#</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">PowerShell</label><label for="__tabbed_3_2">Git Bash</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <p>Here's a complete example for Windows users using PowerShell (the simplest approach):</p>
 <div class="highlight"><pre><span></span><code><span class="c"># Open PowerShell</span>
 
@@ -6439,7 +6406,9 @@ python<span class="w"> </span>run.py
 <span class="c"># Or run the Python version (alternative)</span>
 <span class="n">python</span> <span class="n">run</span><span class="p">.</span><span class="n">py</span>
 </code></pre></div>
-<p><strong>Using Git Bash</strong> (if you have Git installed):</p>
+</div>
+<div class="tabbed-block">
+<p>Using Git Bash (if you have Git installed):</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Open Git Bash</span>
 
 <span class="c1"># Navigate to examples</span>
@@ -6454,34 +6423,40 @@ bash<span class="w"> </span>default.sh
 <span class="c1"># Or run the Python version</span>
 python<span class="w"> </span>run.py
 </code></pre></div>
-<h3 id="environment-variables">Environment Variables<a class="headerlink" href="#environment-variables" title="Permanent link">#</a></h3>
-<p>Certain ISOFIT operations are sensitive to thread configuration. When running examples, you may want to set:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
-</code></pre></div>
-<p>These are typically included in example scripts but can be set manually before execution.</p>
-<p><strong>In Git Bash:</strong>
+</div>
+</div>
+</div>
+<h2 id="environment-variables">Environment Variables<a class="headerlink" href="#environment-variables" title="Permanent link">#</a></h2>
+<p>Certain ISOFIT operations are sensitive to thread configuration. When running examples, you may want to set <code>MKL_NUM_THREADS</code> and <code>OMP_NUM_THREADS</code>. These are typically included in example scripts but can be set manually before execution:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Linux / Mac OS</label><label for="__tabbed_4_2">Windows Command Prompt</label><label for="__tabbed_4_3">Windows PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
 bash<span class="w"> </span>analytical.sh
-</code></pre></div></p>
-<p><strong>In Windows Command Prompt:</strong>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="k">set</span> <span class="nv">MKL_NUM_THREADS</span><span class="p">=</span>1
 <span class="k">set</span> <span class="nv">OMP_NUM_THREADS</span><span class="p">=</span>1
 python run.py
-</code></pre></div></p>
-<p><strong>In PowerShell:</strong>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nv">$env:MKL_NUM_THREADS</span><span class="p">=</span><span class="n">1</span>
 <span class="nv">$env:OMP_NUM_THREADS</span><span class="p">=</span><span class="n">1</span>
 <span class="n">powershell</span> <span class="o">-File</span> <span class="n">run</span><span class="p">.</span><span class="n">ps1</span>
 <span class="c"># or</span>
 <span class="n">python</span> <span class="n">run</span><span class="p">.</span><span class="n">py</span>
-</code></pre></div></p>
+</code></pre></div>
+</div>
+</div>
+</div>
 <details class="info" open="open">
 <summary>Info</summary>
 <p>These environment variables are automatically set in the generated <code>.ps1</code>, <code>.sh</code>, and <code>.py</code> script files, so manual configuration is only needed if running commands directly in the shell.</p>
 </details>
-<h3 id="running-multiple-examples">Running Multiple Examples<a class="headerlink" href="#running-multiple-examples" title="Permanent link">#</a></h3>
+<h2 id="running-multiple-examples">Running Multiple Examples<a class="headerlink" href="#running-multiple-examples" title="Permanent link">#</a></h2>
 <p>To test that your installation is working correctly, run several examples:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Santa Monica example</span>
 bash<span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </span>path<span class="w"> </span>examples<span class="k">)</span>/20151026_SantaMonica/run.sh
@@ -6489,7 +6464,7 @@ bash<span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </sp
 <span class="c1"># Image cube analytical</span>
 bash<span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </span>path<span class="w"> </span>examples<span class="k">)</span>/image_cube/small/default.sh
 </code></pre></div>
-<h3 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">#</a></h3>
+<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">#</a></h2>
 <p>After successfully running examples:</p>
 <ol>
 <li><strong>Modify parameters</strong> - Edit configuration JSON files to experiment with different settings</li>
@@ -6516,6 +6491,12 @@ bash<span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </sp
           
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
         
       </main>
       
@@ -6545,70 +6526,10 @@ bash<span class="w"> </span><span class="k">$(</span>isofit<span class="w"> </sp
       <div class="md-progress" data-md-component="progress" role="progressbar"></div>
     
     
-      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
-        <div class="md-consent__overlay"></div>
-        <aside class="md-consent__inner">
-          <form class="md-consent__form md-grid md-typeset" name="consent">
-            
-
-
-  
-
-
-<h4>Cookie consent</h4>
-<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
-<input class="md-toggle" type="checkbox" id="__settings" >
-<div class="md-consent__settings">
-  <ul class="task-list">
-    
-    
-      
-    
-    
-      
-        
-  
-  
-    
-    
-  
-  <li class="task-list-item">
-    <label class="task-list-control">
-      <input type="checkbox" name="github" checked>
-      <span class="task-list-indicator"></span>
-      GitHub
-    </label>
-  </li>
-
-      
-    
-    
-  </ul>
-</div>
-<div class="md-consent__controls">
-  
-    
-      <button class="md-button md-button--primary">Accept</button>
-    
-    
-    
-  
-    
-    
-    
-      <label class="md-button" for="__settings">Manage settings</label>
-    
-  
-</div>
-          </form>
-        </aside>
-      </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
-    
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.expand", "navigation.path"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.path", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
