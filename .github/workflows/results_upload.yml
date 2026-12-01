@@ -46,6 +46,36 @@ jobs:
           echo "url=$(cat pr_url.txt)" >> $GITHUB_OUTPUT
           rm -rf ../metadata
 
+      - name: Validate results artifacts
+        run: |
+          cd results/dev
+
+          # Reject symlinks outright -- no result artifact should ever contain one.
+          if find . -type l -print -quit | grep -q .; then
+            echo "::error::Symlink found in results artifacts"
+            find . -type l
+            exit 1
+          fi
+
+          # Only expect the file types the results workflows actually produce.
+          UNEXPECTED=$(find . -type f ! \( -name '*.log' -o -name '*.png' -o -name '*.jsonl' \))
+          if [ -n "$UNEXPECTED" ]; then
+            echo "::error::Unexpected file type(s) in results artifacts"
+            echo "$UNEXPECTED"
+            exit 1
+          fi
+
+          # .log files are plain text that maintainers may view directly in a
+          # terminal. Reject ANSI/OSC escape sequences so a crafted log can't
+          # abuse terminal escape-sequence handling (e.g. OSC 52 clipboard
+          # writes, title-bar spoofing) when viewed.
+          ESCAPES=$(grep -lraP '\x1b[\[\]]' --include='*.log' . || true)
+          if [ -n "$ESCAPES" ]; then
+            echo "::error::ANSI/OSC escape sequence found in a .log artifact"
+            echo "$ESCAPES"
+            exit 1
+          fi
+
       - name: Report Environment
         run: |
           echo "NUM = ${{ steps.pr.outputs.number }}"

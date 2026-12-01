@@ -49,7 +49,6 @@ jobs:
           $RUN/default.sh --log_file results/default.log --resources
 
           isoplots spfit -p $RUN -o results/default.png
-          isoplots resources results/default.resources.jsonl -o results/default.resources.html -l results/default.log --relative --png --debug
 
       - uses: actions/upload-artifact@v6
         with:
