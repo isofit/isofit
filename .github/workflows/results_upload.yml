@@ -26,6 +26,7 @@ jobs:
         with:
           repository: isofit/isofit-test-results
           token: ${{ secrets.ISOFIT_TEST_RESULTS }}
+          persist-credentials: false
           path: results
 
       - name: Prepare results
@@ -42,8 +43,19 @@ jobs:
         id: pr
         run: |
           cd results/dev/metadata
-          echo "number=$(cat pr_number.txt)" >> $GITHUB_OUTPUT
-          echo "url=$(cat pr_url.txt)" >> $GITHUB_OUTPUT
+
+          NUM="$(cat pr_number.txt)"
+
+          # pr_number.txt comes from an artifact produced by untrusted PR code
+          # (build.yml's 'metadata' job can be edited by any PR). Strictly
+          # validate it before it is ever used in a later run: step, to rule
+          # out script injection via a crafted artifact.
+          if ! [[ "$NUM" =~ ^[0-9]+$ ]]; then
+            echo "::error::PR number from artifact is not a plain integer: $NUM"
+            exit 1
+          fi
+
+          echo "number=$NUM" >> $GITHUB_OUTPUT
           rm -rf ../metadata
 
       - name: Validate results artifacts
@@ -77,9 +89,11 @@ jobs:
           fi
 
       - name: Report Environment
+        env:
+          NUM: ${{ steps.pr.outputs.number }}
         run: |
-          echo "NUM = ${{ steps.pr.outputs.number }}"
-          echo "URL = ${{ steps.pr.outputs.url }}"
+          echo "NUM = $NUM"
+          echo "URL = https://github.com/${{ github.repository }}/pull/$NUM"
           echo "SHA = $SHA"
 
       - name: Create PR in Tests Results Repo
@@ -94,7 +108,7 @@ jobs:
           branch: ${{ steps.pr.outputs.number }}
           base: main
           title: ${{ steps.pr.outputs.number }}
-          body: "Automatically generated results for ${{ steps.pr.outputs.url }}\n SHA: ${{ env.SHA }}"
+          body: "Automatically generated results for https://github.com/${{ github.repository }}/pull/${{ steps.pr.outputs.number }}\n SHA: ${{ env.SHA }}"
 
       - name: Comment on original PR
         uses: actions/github-script@v7

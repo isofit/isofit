@@ -163,7 +163,7 @@ jobs:
           # Need to move to local dir so that Windows runners can find it
           mv ~/.isofit .
 
-  # Downstream [on: workflow_run] don't have access to PR num and url, so upload artifact to pass it along
+  # Downstream [on: workflow_run] don't have access to the PR number, so upload artifact to pass it along
   metadata:
     if: ${{ github.event.pull_request }}
     runs-on: ubuntu-latest
@@ -172,7 +172,6 @@ jobs:
         run: |
           mkdir -p ./metadata
           echo "${{ github.event.number }}" > ./metadata/pr_number.txt
-          echo "${{ github.event.pull_request.html_url }}" > ./metadata/pr_url.txt
 
       - name: Upload PR Metadata
         uses: actions/upload-artifact@v6
