@@ -228,8 +228,7 @@ class VSmartMomRT(BaseAtmosphere, Writer):
             solar_irr, wl_solar, self.wl, self.fwhm
         )
 
-        # initialize vsmartmom static params based on default yaml (based on Version 2.2.0)
-        # https://github.com/RemoteSensingTools/vSmartMOM.jl/blob/release/v2.2-consolidation/src/CoreRT/DefaultParameters.yaml
+        # initialize vsmartmom static params based on default yaml
         self.params = jl.vSmartMOM.default_parameters()
 
         self.params.nstreams = self.config.engine.nstreams_mom
@@ -249,43 +248,27 @@ class VSmartMomRT(BaseAtmosphere, Writer):
             ["O2", "CO2", "CH4", "O3", "N2O", "CO", "NO2", "SO2"]
         ]
 
-        # Set first aerosol mode (always)
-        setattr(
-            self.params.scattering_params.rt_aerosols[0].aerosol,
-            "nᵣ",
-            self.config.engine.aerosol_nr[0],
-        )
-        setattr(
-            self.params.scattering_params.rt_aerosols[0].aerosol,
-            "nᵢ",
-            self.config.engine.aerosol_ni[0],
-        )
-        self.params.scattering_params.rt_aerosols[0].aerosol.size_distribution = (
-            jl.vSmartMOM.Scattering.LogNormal(
-                self.config.engine.aerosol_mu[0], self.config.engine.aerosol_sigma[0]
-            )
-        )
-
-        # Set second aerosol mode (only if given)
+        # Add a second aerosol mode (only if given)
         if not self.single_aerosol:
             _jl_push(
                 self.params.scattering_params.rt_aerosols,
                 _jl_deepcopy(self.params.scattering_params.rt_aerosols[0]),
             )
-            setattr(
-                self.params.scattering_params.rt_aerosols[1].aerosol,
-                "nᵣ",
-                self.config.engine.aerosol_nr[1],
-            )
-            setattr(
-                self.params.scattering_params.rt_aerosols[1].aerosol,
-                "nᵢ",
-                self.config.engine.aerosol_ni[1],
-            )
-            self.params.scattering_params.rt_aerosols[1].aerosol.size_distribution = (
+
+        # Then, populate the aerosol parameters from the configuration
+        for i in range(0, (1 if self.single_aerosol else 2)):
+            for attr, val in (
+                ("nᵣ", self.config.engine.aerosol_nr[i]),
+                ("nᵢ", self.config.engine.aerosol_ni[i]),
+                ("p₀", self.config.engine.aerosol_pressure_peak[i]),
+                ("σp", self.config.engine.aerosol_pressure_peak_width[i]),
+            ):
+                setattr(self.params.scattering_params.rt_aerosols[i].aerosol, attr, val)
+
+            self.params.scattering_params.rt_aerosols[i].aerosol.size_distribution = (
                 jl.vSmartMOM.Scattering.LogNormal(
-                    self.config.engine.aerosol_mu[1],
-                    self.config.engine.aerosol_sigma[1],
+                    self.config.engine.aerosol_mu[i],
+                    self.config.engine.aerosol_sigma[i],
                 )
             )
 
@@ -338,7 +321,6 @@ class VSmartMomRT(BaseAtmosphere, Writer):
         transm_up_dir = data[:, 5]
         transm_up_dif = data[:, 6]
 
-        # get cos_sza
         vals = self.extract_point_values(point)
         cos_sza = np.cos(np.radians(vals["sza"]))
 
@@ -549,6 +531,7 @@ class VSmartMomRT(BaseAtmosphere, Writer):
                 hem_dw_results.append(np.array(hem_T_tot).flatten())
                 tau_results.append(tau_total)
 
+        # Call the vsmartmom module for two albedos (silencing progress bars)
         _jl_run_vsmartmom_quiet(loop_albedos)
 
         # math for MODTRAN equivalent field via Suniti's code in vSmartMOM test codes

@@ -67,6 +67,22 @@ class VSmartMomConfig(SectionModel):
         examples=[[0.001]],
     )
 
+    aerosol_pressure_peak: list[float] = Field(
+        default=[900.0],
+        min_length=1,
+        max_length=2,
+        description="Pressure peak (hPa)",
+        examples=[[900.0]],
+    )
+
+    aerosol_pressure_peak_width: list[float] = Field(
+        default=[50.0],
+        min_length=1,
+        max_length=2,
+        description="Pressure peak width (hPa)",
+        examples=[[50.0]],
+    )
+
     nstreams_mom: int = Field(
         default=8,
         description="Weighted streams per hemisphere for vSmartMOM radiative transfer. The advised minimum is 3 (Rayleigh contributes through m=2).",
