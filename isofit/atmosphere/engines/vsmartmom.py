@@ -167,12 +167,6 @@ class VSmartMomRT(BaseAtmosphere, Writer):
         self.modtran_surf = self.template[0]["MODTRANINPUT"]["SURFACE"]
         self.modtran_atmos = self.template[0]["MODTRANINPUT"]["ATMOSPHERE"]
 
-        self.atm_type = "atm_midlat_summer"
-        if self.modtran_atmos["M1"] is not None and isinstance(
-            self.modtran_atmos["M1"], str
-        ):
-            self.atm_type = self.modtran_atmos["M1"].lower()
-
         # Read the atm profiles data from isofit-data
         # Korkin, S., Sayer, A. M., Ibrahim, A., & Lyapustin, A. (2025).
         # A practical guide to coding line-by-line trace gas absorption in Earth's atmosphere.
@@ -182,7 +176,7 @@ class VSmartMomRT(BaseAtmosphere, Writer):
             atm_profile_path, delimiter=",", names=True, dtype=None, encoding="utf-8"
         )
 
-        atm_idx = atm_profile_data["atm_type"].astype(str) == self.atm_type
+        atm_idx = atm_profile_data["atm_type"].astype(str) == self.atmosphere_type
 
         fields = [
             "z_km",
@@ -205,9 +199,7 @@ class VSmartMomRT(BaseAtmosphere, Writer):
         self.q_def = self.atm_profile["q_kgkg"]
         self.log_p_def = np.log(self.p_def)
 
-        self.o2_total = standard_column_o2(atm_type=self.atm_type)
-
-        self.day_of_year = self.modtran_geom["IDAY"]
+        self.o2_total = standard_column_o2(atm_type=self.atmosphere_type)
 
         # Set up the irradiance spectrum
         self.path_solar = env.path("data", "oci", "tsis_f0_0p1.txt")
@@ -229,7 +221,7 @@ class VSmartMomRT(BaseAtmosphere, Writer):
         # apply ESD correction
         self.esd = load_esd()
         irr_ref = self.esd[200, 1]
-        irr_cur = self.esd[self.day_of_year - 1, 1]
+        irr_cur = self.esd[self.dayofyear - 1, 1]
         solar_irr = solar_irr * irr_ref**2 / irr_cur**2
 
         self.solar_irr_sensor = resample_spectrum(
