@@ -237,6 +237,8 @@ vsmartmom:
         aerosol_sigma: [1.75]
         aerosol_nr: [1.5]
         aerosol_ni: [0.001]
+        aerosol_pressure_peak: [900.0]
+        aerosol_pressure_peak_width: [50.0]
         nstreams_mom: 8
         write_sim: true
         polarization_type: "Stokes_I()"
