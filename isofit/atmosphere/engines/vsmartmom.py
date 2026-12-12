@@ -260,8 +260,8 @@ class VSmartMomRT(BaseAtmosphere, Writer):
             for attr, val in (
                 ("nᵣ", self.config.engine.aerosol_nr[i]),
                 ("nᵢ", self.config.engine.aerosol_ni[i]),
-                ("p₀", self.config.engine.aerosol_pressure_peak[i]),
-                ("σp", self.config.engine.aerosol_pressure_peak_width[i]),
+                ("z₀", self.config.engine.aerosol_pressure_peak[i]),
+                ("σ₀", self.config.engine.aerosol_pressure_peak_width[i]),
             ):
                 setattr(self.params.scattering_params.rt_aerosols[i].aerosol, attr, val)
 
