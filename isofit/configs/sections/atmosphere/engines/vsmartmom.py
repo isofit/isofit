@@ -68,19 +68,19 @@ class VSmartMomConfig(SectionModel):
     )
 
     aerosol_pressure_peak: list[float] = Field(
-        default=[900.0],
+        default=[3.0],
         min_length=1,
         max_length=2,
-        description="Pressure peak (hPa)",
-        examples=[[900.0]],
+        description="Describes a Log Normal density in geometric altitude (km), normalized over the modeled column",
+        examples=[[3.0]],
     )
 
     aerosol_pressure_peak_width: list[float] = Field(
-        default=[50.0],
+        default=[1.5],
         min_length=1,
         max_length=2,
-        description="Pressure peak width (hPa)",
-        examples=[[50.0]],
+        description="Describes a Log Normal density in geometric altitude (km), normalized over the modeled column",
+        examples=[[1.5]],
     )
 
     nstreams_mom: int = Field(
