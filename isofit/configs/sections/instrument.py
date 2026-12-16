@@ -131,8 +131,14 @@ class InstrumentUnknownsConfig(SectionModel):
 
     channelized_radiometric_uncertainty_file: Optional[FilePath] = Field(
         description=(
-            "Path to file containing per-channel radiometric uncertainty values "
-            "(e.g. systematic calibration errors that vary by wavelength)"
+            "Path to a text file containing per-channel radiometric uncertainty "
+            "(e.g. systematic calibration errors that vary by wavelength), in "
+            "units of fractional change in radiometric calibration. Either a "
+            "1-sigma vector, as a single column or a two-column "
+            "'wavelength, sigma' table, or a square n_chan x n_chan covariance "
+            "matrix in units of squared fractional change, which also captures "
+            "correlations between channels. The square shape selects the "
+            "covariance interpretation"
         ),
         examples=["data/channelized_radiometric_uncertainty.txt"],
     )

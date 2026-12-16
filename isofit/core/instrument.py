@@ -330,6 +330,11 @@ class Instrument(NoiseModel):
         self.bval = np.zeros(self.n_chan)
         self.bvec = ["Cal_Relative_%04i" % int(w) for w in self.wl_init]
 
+        # Channelized radiometric uncertainty, expressed either as a per-channel
+        # fractional 1-sigma vector or as a full fractional covariance matrix
+        self.channelized_radiometric_uncertainty = None
+        self.channelized_radiometric_covariance = None
+
         # self.unknowns should always exist via configs
         # but may not exist for manual configs
         if self.unknowns:
@@ -346,17 +351,9 @@ class Instrument(NoiseModel):
                 self.cal_stray_idx = len(self.bval) + 1
                 self.bval = np.hstack([self.bval, self.unknowns.stray_srf_uncertainty])
             if self.unknowns.channelized_radiometric_uncertainty_file is not None:
-                self.channelized_radiometric_uncertainty = np.loadtxt(
-                    self.unknowns.channelized_radiometric_uncertainty_file, comments="#"
+                self.load_channelized_radiometric_uncertainty(
+                    self.unknowns.channelized_radiometric_uncertainty_file
                 )
-                # Brute-force check on file construction. If multi-col, use col 1
-                if (
-                    len(self.channelized_radiometric_uncertainty.shape) > 0
-                    and self.channelized_radiometric_uncertainty.shape[1] > 1
-                ):
-                    self.channelized_radiometric_uncertainty = (
-                        self.channelized_radiometric_uncertainty[:, 1]
-                    )
 
         # Determine whether the calibration is fixed.  If it is fixed,
         # and the wavelengths of atmospheric radiative transfer modeling and instrument
@@ -372,6 +369,52 @@ class Instrument(NoiseModel):
             )
         ):
             self.wavelengths_fixed = False
+
+    def load_channelized_radiometric_uncertainty(self, path):
+        """Read the channelized radiometric uncertainty file.
+
+        Two file styles are supported, both in units of fractional change in
+        radiometric calibration:
+
+        - A per-channel 1-sigma vector, given either as a single column of
+          values or as a two-column "wavelength, sigma" table.
+        - A full n_chan x n_chan covariance matrix, written as whitespace-
+          delimited text.  Units are the squared fractional change in
+          radiometric calibration.  This form captures correlations between
+          channels, which a vector of standard deviations cannot.
+
+        The two are distinguished by shape: a square array with n_chan rows is
+        read as a covariance matrix, anything else as a vector.
+        """
+        data = np.loadtxt(path, comments="#")
+
+        if data.ndim > 1 and data.shape == (self.n_chan, self.n_chan):
+            if not np.allclose(data, data.T):
+                raise ValueError(
+                    f"Channelized radiometric uncertainty covariance in {path} "
+                    "is not symmetric"
+                )
+            self.channelized_radiometric_covariance = data
+            logging.debug(
+                "Read channelized radiometric uncertainty from %s as a "
+                "%i x %i covariance matrix",
+                path,
+                self.n_chan,
+                self.n_chan,
+            )
+            return
+
+        if data.ndim > 1:
+            # Multi-column "wavelength, sigma" table
+            data = data[:, 1]
+
+        if len(data) != self.n_chan:
+            raise ValueError(
+                f"Channelized radiometric uncertainty in {path} has {len(data)} "
+                f"channels, expected {self.n_chan}"
+            )
+
+        self.channelized_radiometric_uncertainty = data
 
     @staticmethod
     def load_prior_file(path):
@@ -416,7 +459,7 @@ class Instrument(NoiseModel):
         # and atmospheric radiative transfer that manifest predictably as a function
         # of wavelength.
         if self.unknowns:
-            if self.unknowns.channelized_radiometric_uncertainty_file is not None:
+            if self.channelized_radiometric_uncertainty is not None:
                 bval[: self.n_chan] = bval[: self.n_chan] + pow(
                     self.channelized_radiometric_uncertainty, 2
                 )
@@ -441,13 +484,25 @@ class Instrument(NoiseModel):
                     2,
                 )
 
-        # Radiometric uncertainties combine via Root Sum Square...
-        # Be careful to avoid square roots of zero!
-        small = np.ones(self.n_chan) * eps
-        bval[: self.n_chan] = np.maximum(bval[: self.n_chan], small)
+        # self.bval holds 1-sigma magnitudes, matching the convention used by
+        # the surface and atmosphere Sb().  The block above reuses the first
+        # n_chan entries of the local copy as a scratch accumulator of
+        # variances, so take the root sum square to return them to sigmas
+        # before the uniform squaring below.
         bval[: self.n_chan] = np.sqrt(bval[: self.n_chan])
+        sb = np.diagflat(np.power(bval, 2))
 
-        return np.diagflat(np.power(bval, 2))
+        # A channelized uncertainty supplied as a covariance matrix carries
+        # correlations between channels, so it adds to the full radiometric
+        # block rather than only to its diagonal.
+        if self.channelized_radiometric_covariance is not None:
+            sb[: self.n_chan, : self.n_chan] += self.channelized_radiometric_covariance
+
+        # Be careful to avoid variances of zero!
+        idx = np.arange(self.n_chan)
+        sb[idx, idx] = np.maximum(sb[idx, idx], eps)
+
+        return sb
 
     def Sy(self, meas, geom):
         """Calculate measuremment error covariance.  Kelvin Man Yiu Leung and
