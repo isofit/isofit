@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 import numpy as np
 import pytest
 
-from isofit.core.instrument import Instrument, NoiseModel, wl_tol
+from isofit.core.instrument import Instrument, SNRNoiseModel, wl_tol
 
 
 def test_wl_tol():
@@ -25,6 +25,7 @@ def _mock_inst(n_chan=5, n_state=0, **kwargs):
     inst.state_idx = {}
     inst.config_state_names = []
     inst.unknowns = None
+    inst.Sy_func = Instrument.Sy
 
     for key, value in kwargs.items():
         setattr(inst, key, value)
@@ -64,14 +65,16 @@ def test_Sy_snr_diagonal():
     n = 6
     inst = _mock_inst(n_chan=n)
     inst.model_type = "SNR"
-    inst.snr = 100.0
     inst.dn_uncertainty_embedding = None
     inst.integrations = 1
 
-    meas = np.linspace(1.0, 10.0, n)
-    Sy = NoiseModel.Sy_SNR(inst, meas, MagicMock())
+    snr = 100.0
+    inst.noise_model = SNRNoiseModel(snr)
 
-    expected_diag = np.power(meas / inst.snr, 2)
+    meas = np.linspace(1.0, 10.0, n)
+    Sy = inst.Sy_func(inst, meas, MagicMock())
+
+    expected_diag = np.power(meas / snr, 2)
     assert np.allclose(np.diag(Sy), expected_diag)
     assert Sy.shape == (n, n)
 
@@ -81,12 +84,13 @@ def test_Sy_snr_clamps_small_noise():
     n = 4
     inst = _mock_inst(n_chan=n)
     inst.model_type = "SNR"
-    inst.snr = 1e6  # forces tiny nedl
     inst.dn_uncertainty_embedding = None
     inst.integrations = 1
+    snr = 1e6
+    inst.noise_model = SNRNoiseModel(snr)  # forces tiny nedl
 
     meas = np.full(n, 1e-10)
-    Sy = NoiseModel.Sy_SNR(inst, meas, MagicMock())
+    Sy = inst.Sy_func(inst, meas, MagicMock())
 
     assert np.all(np.diag(Sy) > 0)
 
