@@ -895,7 +895,11 @@ def build_config(
             inversion_windows=inversion_windows,
             n_cores=n_cores,
             debug=debug,
-            pixel_heuristic_priors=pixel_heuristic_priors,
+            pixel_heuristic_priors=(
+                [p for p in pixel_heuristic_priors if p not in {"AOT", "SUN_GLINT"}]
+                if presolve
+                else pixel_heuristic_priors
+            ),
         ),
         "input": input_config,
         "output": output_config,
