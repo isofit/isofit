@@ -26,6 +26,7 @@ def _mock_inst(n_chan=5, n_state=0, **kwargs):
     inst.config_state_names = []
     inst.unknowns = None
     inst.Sy_func = Instrument.Sy
+    inst.DN_additive_uncertainty = Instrument.DN_additive_uncertainty
 
     for key, value in kwargs.items():
         setattr(inst, key, value)
@@ -93,6 +94,31 @@ def test_Sy_snr_clamps_small_noise():
     Sy = inst.Sy_func(inst, meas, MagicMock())
 
     assert np.all(np.diag(Sy) > 0)
+
+
+def test_Sy_with_DN_additive_uncertainty():
+    n = 6
+    inst = _mock_inst(n_chan=n)
+    inst.model_type = "SNR"
+    inst.dn_uncertainty_embedding = None
+    inst.integrations = 1
+
+    snr = 1e6  # Make Sy contribution minimal
+    inst.noise_model = SNRNoiseModel(snr)
+
+    meas = np.linspace(1.0, 10.0, n)
+    inst.dn_uncertainty_rcc = np.ones_like(meas)
+    inst.dn_uncertainty_inflation = [1.0]
+    inst.dn_uncertainty_embedding = "Sy"
+    inst.dn_uncertainty_interp = lambda dn: np.ones_like(dn) * 0.5
+
+    Sy = inst.Sy_func(inst, meas, MagicMock())
+
+    dn = meas / inst.dn_uncertainty_rcc
+    noise_est = inst.dn_uncertainty_interp(dn)
+    expected_diag = np.abs(meas * (noise_est - 1) * inst.dn_uncertainty_inflation)
+
+    assert np.allclose(np.diag(Sy), expected_diag)
 
 
 # sample — fast path
