@@ -104,66 +104,12 @@ DefaultGROWFWHMPrior = DefaultState(
 )
 
 
-class NoiseModel:
-    def __init__(self, config):
-        self.wl, _ = load_wavelen(config.wavelength_file)
-        self.n_chan = len(self.wl)
-        self.integrations = config.integrations
+class SNRNoiseModel:
 
-        if config.SNR is not None:
-            self.model_type = "SNR"
-            self.snr = config.SNR
-            self.Sy = self.Sy_SNR
+    def __init__(self, snr):
+        self.snr = snr
 
-        elif config.parametric_noise_file is not None:
-            self.initialize_parametric_noise_file(config.parametric_noise_file)
-            self.Sy = self.Sy_parametric
-
-        elif config.pushbroom_noise_file is not None:
-            self.initialize_pushbroom_noise_file(config.pushbroom_noise_file)
-            self.Sy = self.Sy_pushbroom
-
-        elif config.nedt_noise_file is not None:
-            self.initialize_nedt_noise_file(config.nedt_noise_file)
-            self.Sy = self.Sy_NEDT
-
-        else:
-            raise IndexError("Please define the instrument noise.")
-
-    def initialize_nedt_noise_file(self, nedt_noise_file):
-        self.model_type = "NEDT"
-        self.noise_file = nedt_noise_file
-        self.noise_data = np.loadtxt(self.noise_file, delimiter=",", skiprows=8)
-        noise_data_w_nm = units.micron_to_nm(self.noise_data[:, 0])
-        noise_data_NEDT = self.noise_data[:, 1]
-        nedt = interp1d(noise_data_w_nm, noise_data_NEDT)(self.wl)
-
-        T, emis = 300.0, 0.95  # From Glynn Hulley, 2/18/2020
-        _, drdn_dT = emissive_radiance(emis, T, self.wl)
-        self.noise_NESR = nedt * drdn_dT
-
-    def initialize_pushbroom_noise_file(self, pushbroom_noise_file):
-        self.model_type = "pushbroom"
-        self.noise_file = pushbroom_noise_file
-        D = loadmat(self.noise_file)
-        self.ncols = D["columns"][0, 0]
-        assert self.n_chan == np.sqrt(D["bands"][0, 0])
-
-        cshape = (self.ncols, self.n_chan, self.n_chan)
-        self.covs = D["covariances"].reshape(cshape)
-
-    def initialize_parametric_noise_file(self, parametric_noise_file):
-        self.model_type = "parametric"
-        self.noise_file = parametric_noise_file
-
-        coeffs = np.loadtxt(self.noise_file, delimiter=" ", comments="#")
-        p_a, p_b, p_c = [
-            interp1d(coeffs[:, 0], coeffs[:, col], fill_value="extrapolate")
-            for col in (1, 2, 3)
-        ]
-        self.noise = np.array([[p_a(w), p_b(w), p_c(w)] for w in self.wl])
-
-    def Sy_SNR(self, meas, geom):
+    def Sy(self, meas, geom):
         nedl = (1.0 / self.snr) * meas
         minimum_noise = np.sqrt(1e-7)
         bad = nedl < minimum_noise
@@ -176,7 +122,21 @@ class NoiseModel:
 
         return np.diagflat(np.power(nedl, 2))
 
-    def Sy_parametric(self, meas, geom):
+
+class ParametricNoiseModel:
+
+    def __init__(self, parametric_noise_file, integrations):
+        self.noise_file = parametric_noise_file
+        self.integrations = integrations
+
+        coeffs = np.loadtxt(self.noise_file, delimiter=" ", comments="#")
+        p_a, p_b, p_c = [
+            interp1d(coeffs[:, 0], coeffs[:, col], fill_value="extrapolate")
+            for col in (1, 2, 3)
+        ]
+        self.noise = np.array([[p_a(w), p_b(w), p_c(w)] for w in self.wl])
+
+    def Sy(self, meas, geom):
         noise_plus_meas = self.noise[:, 1] + meas
         if np.any(noise_plus_meas <= 0):
             noise_plus_meas[noise_plus_meas <= 0] = 1e-5
@@ -189,15 +149,47 @@ class NoiseModel:
 
         return np.diagflat(np.power(nedl, 2))
 
-    def Sy_pushbroom(self, meas, geom):
+
+class PushbroomNoiseModel:
+
+    def __init__(self, pushbroom_noise_file, n_chan, integrations):
+
+        self.integrations = integrations
+        self.model_type = "pushbroom"
+        self.noise_file = pushbroom_noise_file
+        D = loadmat(self.noise_file)
+        self.ncols = D["columns"][0, 0]
+        assert self.n_chan == np.sqrt(D["bands"][0, 0])
+
+        cshape = (self.ncols, n_chan, n_chan)
+        self.covs = D["covariances"].reshape(cshape)
+
+    def Sy(self, meas, geom):
         C = np.squeeze(self.covs.mean(axis=0))
         return C / np.sqrt(self.integrations)
 
-    def Sy_NEDT(self, meas, geom):
+
+class NEDTNoiseModel:
+
+    def __init__(self, nedt_noise_file, integrations):
+
+        self.integrations = integrations
+        self.model_type = "NEDT"
+        self.noise_file = nedt_noise_file
+        self.noise_data = np.loadtxt(self.noise_file, delimiter=",", skiprows=8)
+        noise_data_w_nm = units.micron_to_nm(self.noise_data[:, 0])
+        noise_data_NEDT = self.noise_data[:, 1]
+        nedt = interp1d(noise_data_w_nm, noise_data_NEDT)(self.wl)
+
+        T, emis = 300.0, 0.95  # From Glynn Hulley, 2/18/2020
+        _, drdn_dT = emissive_radiance(emis, T, self.wl)
+        self.noise_NESR = nedt * drdn_dT
+
+    def Sy(self, meas, geom):
         return np.diagflat(np.power(self.noise_NESR, 2))
 
 
-class Instrument(NoiseModel):
+class Instrument:
 
     fit_rcc = False
 
@@ -210,13 +202,34 @@ class Instrument(NoiseModel):
         config = full_config.forward_model.instrument
         self.config = config
 
-        super().__init__(config)
-
+        self.fast_resample = config.fast_resample
         # If needed, skip first index column and/or convert to nanometers
         self.wl_init, self.fwhm_init = load_wavelen(config.wavelength_file)
         self.n_chan = len(self.wl_init)
 
-        self.fast_resample = config.fast_resample
+        # Set up Noise model used for Sy
+        if config.SNR is not None:
+            self.model_type = "SNR"
+            self.noise_model = SNRNoiseModel(config.SNR)
+
+        elif config.parametric_noise_file is not None:
+            self.model_type = "parametric"
+            self.noise_model = ParametricNoiseModel(
+                config.parametric_noise_file, config.integrations
+            )
+
+        elif config.pushbroom_noise_file is not None:
+            self.noise_model = PushbroomNoiseModel(
+                config.pushbroom_noise_file, len(self.wl_init), config.integrations
+            )
+
+        elif config.nedt_noise_file is not None:
+            self.noise_model = NEDTNoiseModel(
+                config.nedt_noise_file, config.integrations
+            )
+
+        else:
+            raise IndexError("Please define the instrument noise.")
 
         # Construct statevector
         counter = count()
@@ -457,7 +470,7 @@ class Instrument(NoiseModel):
         Returns: Sy, the measurement error covariance due to instrument noise
         """
 
-        Sy = self.Sy(meas, geom)
+        Sy = self.noise_model.Sy(meas, geom)
 
         if self.dn_uncertainty_embedding:
             # Uncertainty due to imperfect knowledge of linearity correction
