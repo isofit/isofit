@@ -125,7 +125,7 @@ class SNRNoiseModel:
 
 class ParametricNoiseModel:
 
-    def __init__(self, parametric_noise_file, integrations):
+    def __init__(self, parametric_noise_file, wl, integrations):
         self.noise_file = parametric_noise_file
         self.integrations = integrations
 
@@ -134,7 +134,7 @@ class ParametricNoiseModel:
             interp1d(coeffs[:, 0], coeffs[:, col], fill_value="extrapolate")
             for col in (1, 2, 3)
         ]
-        self.noise = np.array([[p_a(w), p_b(w), p_c(w)] for w in self.wl])
+        self.noise = np.array([[p_a(w), p_b(w), p_c(w)] for w in wl])
 
     def Sy(self, meas, geom):
         noise_plus_meas = self.noise[:, 1] + meas
@@ -159,7 +159,7 @@ class PushbroomNoiseModel:
         self.noise_file = pushbroom_noise_file
         D = loadmat(self.noise_file)
         self.ncols = D["columns"][0, 0]
-        assert self.n_chan == np.sqrt(D["bands"][0, 0])
+        assert n_chan == np.sqrt(D["bands"][0, 0])
 
         cshape = (self.ncols, n_chan, n_chan)
         self.covs = D["covariances"].reshape(cshape)
@@ -171,7 +171,7 @@ class PushbroomNoiseModel:
 
 class NEDTNoiseModel:
 
-    def __init__(self, nedt_noise_file, integrations):
+    def __init__(self, nedt_noise_file, wl, integrations):
 
         self.integrations = integrations
         self.model_type = "NEDT"
@@ -179,10 +179,10 @@ class NEDTNoiseModel:
         self.noise_data = np.loadtxt(self.noise_file, delimiter=",", skiprows=8)
         noise_data_w_nm = units.micron_to_nm(self.noise_data[:, 0])
         noise_data_NEDT = self.noise_data[:, 1]
-        nedt = interp1d(noise_data_w_nm, noise_data_NEDT)(self.wl)
+        nedt = interp1d(noise_data_w_nm, noise_data_NEDT)(wl)
 
         T, emis = 300.0, 0.95  # From Glynn Hulley, 2/18/2020
-        _, drdn_dT = emissive_radiance(emis, T, self.wl)
+        _, drdn_dT = emissive_radiance(emis, T, wl)
         self.noise_NESR = nedt * drdn_dT
 
     def Sy(self, meas, geom):
@@ -215,7 +215,7 @@ class Instrument:
         elif config.parametric_noise_file is not None:
             self.model_type = "parametric"
             self.noise_model = ParametricNoiseModel(
-                config.parametric_noise_file, config.integrations
+                config.parametric_noise_file, self.wl_init, config.integrations
             )
 
         elif config.pushbroom_noise_file is not None:
@@ -225,7 +225,7 @@ class Instrument:
 
         elif config.nedt_noise_file is not None:
             self.noise_model = NEDTNoiseModel(
-                config.nedt_noise_file, config.integrations
+                config.nedt_noise_file, self.wl_init, config.integrations
             )
 
         else:
