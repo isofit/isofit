@@ -167,7 +167,9 @@ def apply_oe(
         ATM_MIDLAT_SUMMER, ATM_TROPICAL, ATM_MIDLAT_WINTER,
         ATM_SUBARC_SUMMER, ATM_SUBARC_WINTER, or ATM_US_STANDARD_1976.
     channelized_uncertainty_path : str, default=None
-        Path to a wavelength-specific channelized uncertainty file - used to augment Sy in the OE formalism
+        Path to a wavelength-specific channelized uncertainty file - used to augment Sy in the OE formalism.
+        Either a per-channel 1-sigma vector of fractional radiometric uncertainty, or a square n_chan x n_chan
+        covariance matrix of squared fractional uncertainty that also captures correlations between channels
     instrument_noise_path : str, default=None
         Path to a wavelength-specific instrument noise file, used to derive per-wavelength NEDL / SNR
     dn_uncertainty_file:  str, default=None

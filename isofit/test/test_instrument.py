@@ -249,6 +249,140 @@ def test_dn_additive_uncertainty_zero_for_unity_ratio():
     assert np.allclose(result, 0.0)
 
 
+# channelized radiometric uncertainty
+
+
+def _write(tmp_path, name, array):
+    path = tmp_path / name
+    np.savetxt(path, array)
+    return str(path)
+
+
+def _mock_inst_for_unc(n_chan):
+    return _mock_inst(
+        n_chan=n_chan,
+        channelized_radiometric_uncertainty=None,
+        channelized_radiometric_covariance=None,
+    )
+
+
+def test_load_channelized_uncertainty_single_column(tmp_path):
+    """A single column of values is read as a per-channel sigma vector."""
+    n = 5
+    sigma = np.linspace(0.01, 0.05, n)
+    inst = _mock_inst_for_unc(n)
+
+    Instrument.load_channelized_radiometric_uncertainty(
+        inst, _write(tmp_path, "unc.txt", sigma)
+    )
+
+    assert np.allclose(inst.channelized_radiometric_uncertainty, sigma)
+    assert inst.channelized_radiometric_covariance is None
+
+
+def test_load_channelized_uncertainty_wavelength_column(tmp_path):
+    """A two-column 'wavelength, sigma' table uses the second column."""
+    n = 5
+    inst = _mock_inst_for_unc(n)
+    sigma = np.linspace(0.01, 0.05, n)
+    table = np.column_stack([inst.wl_init, sigma])
+
+    Instrument.load_channelized_radiometric_uncertainty(
+        inst, _write(tmp_path, "unc.txt", table)
+    )
+
+    assert np.allclose(inst.channelized_radiometric_uncertainty, sigma)
+    assert inst.channelized_radiometric_covariance is None
+
+
+def test_load_channelized_uncertainty_covariance(tmp_path):
+    """A square n_chan x n_chan file is read as a covariance matrix."""
+    n = 5
+    inst = _mock_inst_for_unc(n)
+    cov = np.full((n, n), 1e-4) + np.eye(n) * 1e-3
+
+    Instrument.load_channelized_radiometric_uncertainty(
+        inst, _write(tmp_path, "cov.txt", cov)
+    )
+
+    assert np.allclose(inst.channelized_radiometric_covariance, cov)
+    assert inst.channelized_radiometric_uncertainty is None
+
+
+def test_load_channelized_uncertainty_asymmetric_covariance(tmp_path):
+    n = 4
+    inst = _mock_inst_for_unc(n)
+    cov = np.eye(n) * 1e-3
+    cov[0, 1] = 1e-4
+
+    with pytest.raises(ValueError, match="not symmetric"):
+        Instrument.load_channelized_radiometric_uncertainty(
+            inst, _write(tmp_path, "cov.txt", cov)
+        )
+
+
+def test_load_channelized_uncertainty_wrong_length(tmp_path):
+    inst = _mock_inst_for_unc(5)
+
+    with pytest.raises(ValueError, match="expected 5"):
+        Instrument.load_channelized_radiometric_uncertainty(
+            inst, _write(tmp_path, "unc.txt", np.ones(7) * 0.01)
+        )
+
+
+# Sb
+
+
+def _mock_inst_for_Sb(n_chan, **kwargs):
+    inst = _mock_inst(n_chan=n_chan, **kwargs)
+    inst.bval = np.zeros(n_chan)
+    inst.unknowns = MagicMock()
+    inst.unknowns.uncorrelated_radiometric_uncertainty = None
+    inst.dn_uncertainty_embedding = None
+    inst.channelized_radiometric_uncertainty = None
+    inst.channelized_radiometric_covariance = None
+
+    return inst
+
+
+def test_Sb_vector_uncertainty_is_diagonal():
+    n = 5
+    sigma = np.linspace(0.01, 0.05, n)
+    inst = _mock_inst_for_Sb(n)
+    inst.channelized_radiometric_uncertainty = sigma
+
+    Sb = Instrument.Sb(inst, np.ones(n))
+
+    assert np.allclose(Sb, np.diagflat(np.power(sigma, 2)))
+
+
+def test_Sb_covariance_preserves_off_diagonals():
+    """A covariance input adds to the full radiometric block of Sb."""
+    n = 5
+    cov = np.full((n, n), 1e-4) + np.eye(n) * 1e-3
+    inst = _mock_inst_for_Sb(n)
+    inst.channelized_radiometric_covariance = cov
+
+    Sb = Instrument.Sb(inst, np.ones(n))
+
+    assert np.allclose(Sb, cov, atol=1e-12)
+    assert np.allclose(Sb[0, 1], 1e-4)
+
+
+def test_Sb_covariance_adds_to_uncorrelated_term():
+    """The uncorrelated term inflates only the diagonal of the covariance."""
+    n = 4
+    u = 0.01
+    cov = np.full((n, n), 1e-4) + np.eye(n) * 1e-3
+    inst = _mock_inst_for_Sb(n)
+    inst.channelized_radiometric_covariance = cov
+    inst.unknowns.uncorrelated_radiometric_uncertainty = u
+
+    Sb = Instrument.Sb(inst, np.ones(n))
+
+    assert np.allclose(Sb, cov + np.eye(n) * u**2)
+
+
 # summarize
 
 

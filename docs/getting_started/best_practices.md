@@ -118,6 +118,8 @@ We recommend instrument models based on a three-channel parametric noise descrip
 }
 ```
 
+The channelized uncertainty file holds fractional changes in radiometric calibration, and may be given in either of two forms. The first is a per-channel 1-sigma vector, written as a single column of values or as a two-column "wavelength, sigma" table; this treats the channels as independent. The second is a full covariance matrix, written as a square n_chan x n_chan whitespace-delimited text array whose units are the squared fractional change in radiometric calibration. The covariance form is preferable when calibration errors are correlated across channels, as is typical of errors arising from a shared radiometric standard or a common spectral feature. ISOFIT distinguishes the two by shape, so a square array with one row per instrument channel is always read as a covariance matrix.
+
 The "integrations" field represents the number of coadded spectra that contribute to the measurement; it should typically be set to unity unless one is analyzing the average spectrum from a large area.
 
 ## Atmosphere
