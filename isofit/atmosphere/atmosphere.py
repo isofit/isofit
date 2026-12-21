@@ -306,7 +306,7 @@ class BaseAtmosphere(Reader):
         if (
             not len(self.wl) == len(self.lut.wl)
             or srf_file is not None
-            or not all(self.wl == self.lut.wl)
+            or not np.allclose(self.wl, self.lut.wl, rtol=0, atol=1e-6)
         ):
             self.resample_wl(wl=self.wl, fwhm=self.fwhm, srf_file=srf_file)
 
