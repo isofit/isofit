@@ -119,27 +119,6 @@ def surface_model(
         output_path: optional path to the destination .mat file, overriding
            the configuration file settings
         seed: seed used for clustering
-
-    Optional top-level config keys:
-        regularize_normalized: (bool, default False) controls the units of
-           each window's hand-set covariance values: "regularizer",
-           "gp_magnitude", "feather_backward" and "feather_forward".
-           - False (original behavior): the values are in reflectance units
-             and are applied before the component is normalized by z. The
-             saved noise floor is then sqrt(regularizer) / z, which differs
-             between components with different reference-window brightness.
-           - True: the values are in normalized units, so every component
-             gets exactly `regularizer` on its normalized covariance
-             diagonal and the noise floor is the same for all components.
-             At retrieval ISOFIT rescales by the pixel's own norm, giving a
-             floor of sqrt(regularizer) * ||pixel reference reflectance||,
-             independent of which component is selected.
-           Implementation: the values are multiplied by z**2 before the
-           window rules, which after the existing division by z**2 is
-           identical to applying them after normalization, while keeping
-           the feathering inversion well conditioned.
-           Note: values tuned for False will usually need rescaling,
-           roughly value_new = value_old / z_typical**2.
     Returns:
         None
     """
@@ -178,8 +157,7 @@ def surface_model(
     normalize = config["normalize"]
     reference_windows = config["reference_windows"]
 
-    # Whether window regularizers are given in normalized (True) or
-    # reflectance (False, original behavior) units
+    # Regularizers are applied after (True) or before (False) regularization
     regularize_normalized = config.get("regularize_normalized", False)
     if not isinstance(regularize_normalized, bool):
         raise ValueError(
@@ -236,15 +214,13 @@ def surface_model(
         "refwl": refwl,
         "surface_categories": [],
         "regularize_normalized": int(regularize_normalized),
-        # Diagnostics, one row per component (used by plot_surface_diagnostics.py)
-        "diag_z": [],  # normalization factor
-        "diag_n": [],  # spectra in cluster (including any synthetic mixtures)
-        "diag_std_data": [],  # sqrt(diag) of data covariance / z, before windows
-        "diag_reg": [],  # per-channel configured regularizer (NaN = no window)
-        "diag_corr": [],  # per-channel window type: 0 none, 1 decorr, 2 EM, 3 GP
+        # Temporary diagnostics, one row per component
+        "diag_z": [],
+        "diag_n": [],
+        "diag_std_data": [],
+        "diag_reg": [],
+        "diag_corr": [],
     }
-    corr_codes = {"decorrelated": 1, "EM": 2, "EM-gauss": 2, "GP": 3}
-    print(f"regularize_normalized = {regularize_normalized}")
 
     # each "source" (i.e. spectral library) is treated separately
     for si, source_config in enumerate(config["sources"]):
@@ -377,7 +353,12 @@ def surface_model(
                 wl >= window["interval"][0], wl < window["interval"][1]
             )
             diag_reg[active] = float(window.get("regularizer", np.nan))
-            diag_corr[active] = corr_codes.get(window["correlation"], 0)
+            diag_corr[active] = {
+                "decorrelated": 1,
+                "EM": 2,
+                "EM-gauss": 2,
+                "GP": 3,
+            }.get(window["correlation"], 0)
 
         # Build a combined dataset of attributes and spectra
         if len(attributes) > 0:
@@ -391,14 +372,13 @@ def surface_model(
             C = np.cov(spectra[Z == ci, :], rowvar=False)
             C_base = C.copy()
 
-            # Normalization factor for this component. Computed here (rather
-            # than after the window rules) so the regularizer can be scaled.
+            # Normalization factor computed here so the regularizer can be scaled if needed
             z = normalization_factor(m, normind, normalize)
 
             # With regularize_normalized, every hand-set covariance quantity
-            # (regularizer, gp_magnitude, feather_*) is given in normalized
-            # units. Scaling them by z**2 here means that after C / z**2
-            # below they appear in the model exactly as configured.
+            # is given in normalized units.
+            # Scaling them by z**2 here means that after C / z**2
+            # below they appear in the model as defined.
             cov_scale = z**2 if regularize_normalized else 1.0
 
             def regularizer(window):
