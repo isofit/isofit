@@ -45,6 +45,24 @@ def next_diag_val(C: np.ndarray, starting_index, direction):
     return None
 
 
+def normalization_factor(m, normind, normalize):
+    """Normalization factor z for a component mean spectrum m, computed over
+    the reference-window channels normind."""
+    if normalize == "Euclidean":
+        z = np.sqrt(np.sum(pow(m[normind], 2)))
+    elif normalize == "RMS":
+        z = np.sqrt(np.mean(pow(m[normind], 2)))
+    elif normalize == "None":
+        z = 1.0
+    else:
+        raise ValueError("Unrecognized normalization: %s\n" % normalize)
+    if not np.isfinite(z) or z <= 0:
+        raise ValueError(
+            f"Normalization factor z={z} is not positive; check reference_windows"
+        )
+    return z
+
+
 def unpack_statevector(statevector, surface_category=None):
     data = {
         "statevec_names": [],
@@ -139,6 +157,14 @@ def surface_model(
     normalize = config["normalize"]
     reference_windows = config["reference_windows"]
 
+    # Regularizers are applied after (True) or before (False) regularization
+    regularize_normalized = config.get("regularize_normalized", False)
+    if not isinstance(regularize_normalized, bool):
+        raise ValueError(
+            "Config parameter 'regularize_normalized' must be true or false, "
+            f"got {regularize_normalized!r}"
+        )
+
     # Get selection metric if it exists
     selection_metric = config.get("selection_metric", "Euclidean")
 
@@ -187,6 +213,13 @@ def surface_model(
         "attributes": [],
         "refwl": refwl,
         "surface_categories": [],
+        "regularize_normalized": int(regularize_normalized),
+        # Temporary diagnostics, one row per component
+        "diag_z": [],
+        "diag_n": [],
+        "diag_std_data": [],
+        "diag_reg": [],
+        "diag_corr": [],
     }
 
     # each "source" (i.e. spectral library) is treated separately
@@ -312,6 +345,21 @@ def surface_model(
         kmeans.fit(spectra)
         Z = kmeans.predict(spectra)
 
+        # Per-channel configured regularizer and window type, for diagnostics
+        diag_reg = np.full(nchan, np.nan)
+        diag_corr = np.zeros(nchan, dtype=int)
+        for window in windows:
+            active = np.logical_and(
+                wl >= window["interval"][0], wl < window["interval"][1]
+            )
+            diag_reg[active] = float(window.get("regularizer", np.nan))
+            diag_corr[active] = {
+                "decorrelated": 1,
+                "EM": 2,
+                "EM-gauss": 2,
+                "GP": 3,
+            }.get(window["correlation"], 0)
+
         # Build a combined dataset of attributes and spectra
         if len(attributes) > 0:
             spectra_attr = np.concatenate((spectra, attributes), axis=1)
@@ -323,6 +371,18 @@ def surface_model(
             m = np.mean(spectra[Z == ci, :], axis=0)
             C = np.cov(spectra[Z == ci, :], rowvar=False)
             C_base = C.copy()
+
+            # Normalization factor computed here so the regularizer can be scaled if needed
+            z = normalization_factor(m, normind, normalize)
+
+            # With regularize_normalized, every hand-set covariance quantity
+            # is given in normalized units.
+            # Scaling them by z**2 here means that after C / z**2
+            # below they appear in the model as defined.
+            cov_scale = z**2 if regularize_normalized else 1.0
+
+            def regularizer(window):
+                return float(window["regularizer"]) * cov_scale
 
             if len(attributes) > 0:
                 m_attr = np.mean(spectra_attr[Z == ci, :], axis=0)
@@ -343,7 +403,7 @@ def surface_model(
                 # and uncorrelated
                 if window["correlation"] == "decorrelated":
                     c_diag = (
-                        C[window_range, window_range] + float(window["regularizer"])
+                        C[window_range, window_range] + regularizer(window)
                     ) * np.eye(len(window_idx))
                     C[window_range, :] = 0
                     C[:, window_range] = 0
@@ -365,7 +425,7 @@ def surface_model(
                 if window["correlation"] in ["EM", "EM-gauss"]:
                     cdiag = (
                         C_base[window_range, window_range]
-                        + np.eye(len(window_idx)) * float(window["regularizer"])
+                        + np.eye(len(window_idx)) * regularizer(window)
                     ).copy()
                     if "isolated" in list(window.keys()) and window["isolated"] == 1:
                         C[window_range, :] = 0
@@ -385,12 +445,12 @@ def surface_model(
                         # Alternatively, we can use a band diagonal form,
                         # a Gaussian process that promotes local smoothness.
                         width = float(window["gp_width"])
-                        magnitude = float(window["gp_magnitude"])
+                        magnitude = float(window["gp_magnitude"]) * cov_scale
                         kernel = scipy.stats.norm.pdf((wl - wl[i]) / width)
                         kernel = kernel / kernel.sum() * magnitude
                         C[i, :] = kernel
                         C[:, i] = kernel
-                        C[i, i] = C[i, i] + float(window["regularizer"])
+                        C[i, i] = C[i, i] + regularizer(window)
 
                 elif window["correlation"] in ["decorrelated", "EM"]:
                     # already handled
@@ -415,32 +475,32 @@ def surface_model(
                 # Look for the "feather_forward" or "feather_backward" options
                 if window["correlation"] in ["EM", "decorrelated"]:
                     if "feather_backward" in list(window.keys()):
-                        P[window_idx[0] - 1, window_idx[0]] -= (
-                            1.0 / window["feather_backward"]
+                        P[window_idx[0] - 1, window_idx[0]] -= 1.0 / (
+                            window["feather_backward"] * cov_scale
                         )
-                        P[window_idx[0], window_idx[0] - 1] -= (
-                            1.0 / window["feather_backward"]
+                        P[window_idx[0], window_idx[0] - 1] -= 1.0 / (
+                            window["feather_backward"] * cov_scale
                         )
                     if "feather_forward" in list(window.keys()):
-                        P[window_idx[-1] + 1, window_idx[-1]] -= (
-                            1.0 / window["feather_forward"]
+                        P[window_idx[-1] + 1, window_idx[-1]] -= 1.0 / (
+                            window["feather_forward"] * cov_scale
                         )
-                        P[window_idx[-1], window_idx[-1] + 1] -= (
-                            1.0 / window["feather_forward"]
+                        P[window_idx[-1], window_idx[-1] + 1] -= 1.0 / (
+                            window["feather_forward"] * cov_scale
                         )
             C = inv(P)
 
-            # Normalize the component spectrum if desired
-            if normalize == "Euclidean":
-                z = np.sqrt(np.sum(pow(m[normind], 2)))
-            elif normalize == "RMS":
-                z = np.sqrt(np.mean(pow(m[normind], 2)))
-            elif normalize == "None":
-                z = 1.0
-            else:
-                raise ValueError("Unrecognized normalization: %s\n" % normalize)
+            # Normalize the component spectrum (z computed above)
             m = m / z
             C = C / (z**2)
+
+            model["diag_z"].append(z)
+            model["diag_n"].append(int(np.sum(Z == ci)))
+            model["diag_std_data"].append(
+                np.sqrt(np.clip(np.diag(C_base), 0, None)) / z
+            )
+            model["diag_reg"].append(diag_reg)
+            model["diag_corr"].append(diag_corr)
 
             try:
                 Cinv = svd_inv(C)
@@ -461,6 +521,9 @@ def surface_model(
     model["covs"] = np.array(model["covs"])
     model["attribute_means"] = np.array(model["attribute_means"])
     model["attribute_covs"] = np.array(model["attribute_covs"])
+    diag_keys = [k for k in model if k.startswith("diag_")]
+    for k in diag_keys:
+        model[k] = np.array(model[k])
 
     if multisurface:
         # Divide up model dict based on surface_type
@@ -502,6 +565,8 @@ def surface_model(
             i = np.argwhere(np.array(model["surface_categories"]) == surface_category)
             type_model["means"] = np.squeeze(model["means"][i])
             type_model["covs"] = np.squeeze(model["covs"][i])
+            for k in diag_keys:
+                type_model[k] = model[k][i[:, 0]]
 
             # To handle surfaces with 1 component, this check returns true
             if type_model["means"].ndim == 1 and type_model["covs"].ndim == 2:
