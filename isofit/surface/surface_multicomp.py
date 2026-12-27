@@ -179,30 +179,35 @@ class MultiComponentSurface(Surface):
 
         return closest
 
+    def prior_norm(self, x_surface, geom):
+        """Reflectance norm that scales the prior mean and covariance.
+
+        Taken from the first guess when geom holds one, so that the prior stays
+        constant during an inversion. Otherwise calculated at x_surface.
+        """
+        lamb = self.calc_lamb(getattr(geom, "x_surf_init", x_surface), geom)
+
+        return self.norm(lamb[self.idx_ref])
+
     def xa(self, x_surface, geom):
-        """Mean of prior distribution, calculated at state x. We find
-        the covariance in a normalized space (normalizing by z) and then un-
-        normalize the result for the calling function. This always uses the
+        """Mean of prior distribution. The component mean is defined in a
+        normalized space and is scaled by prior_norm. This always uses the
         Lambertian (non-specular) version of the surface reflectance."""
 
-        lamb = self.calc_lamb(x_surface, geom)
-        lamb_ref = lamb[self.idx_ref]
         mu = np.zeros(self.n_state)
         ci = self.component(x_surface, geom)
         lamb_mu = self.component_means[ci]
-        lamb_mu = lamb_mu * self.norm(lamb_ref)
+        lamb_mu = lamb_mu * self.prior_norm(x_surface, geom)
         mu[self.idx_lamb] = lamb_mu
 
         return mu
 
     def Sa(self, x_surface, geom):
-        """Prior covariance at state x, with its inverse and inverse square root."""
+        """Prior covariance, with its inverse and inverse square root."""
 
-        lamb = self.calc_lamb(x_surface, geom)
-        lamb_ref = lamb[self.idx_ref]
         ci = self.component(x_surface, geom)
         Cov = self.component_covs[ci]
-        norm2 = self.norm(lamb_ref) ** 2
+        norm2 = self.prior_norm(x_surface, geom) ** 2
         Sa_unnormalized = Cov * norm2
 
         # The cached inverses are of Cov / Sa_norm_scale, so undo that scale and the norm

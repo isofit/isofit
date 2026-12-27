@@ -253,6 +253,9 @@ def invert_analytical(
     x = x0.copy()
     x_surface, x_atmosphere, x_instrument = fm.unpack(x)
 
+    # The first guess sets the surface prior for every iteration
+    geom.x_surf_init = x_surface.copy()
+
     # Get all the surface quantities for the super pixel
     sub_surface, sub_atmosphere, sub_instrument = fm.unpack(sub_state)
 
