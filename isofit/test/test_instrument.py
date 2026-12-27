@@ -1,9 +1,16 @@
+from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import numpy as np
 import pytest
 
-from isofit.core.instrument import Instrument, SNRNoiseModel, wl_tol
+from isofit.configs.sections.instrument import InstrumentConfig
+from isofit.core.instrument import (
+    Instrument,
+    ParametricNoiseModel,
+    SNRNoiseModel,
+    wl_tol,
+)
 
 
 def test_wl_tol():
@@ -119,6 +126,40 @@ def test_Sy_with_DN_additive_uncertainty():
     expected_diag = np.abs(meas * (noise_est - 1) * inst.dn_uncertainty_inflation)
 
     assert np.allclose(np.diag(Sy), expected_diag)
+
+
+# Choice of noise model
+
+
+def _instrument(tmp_path, **kwargs):
+    """Instrument built from a config, with the default SNR unless overridden."""
+    wl = np.linspace(400, 2500, 5)
+    wavelengths = tmp_path / "wavelengths.txt"
+    np.savetxt(wavelengths, np.column_stack([np.arange(5), wl, np.full(5, 10.0)]))
+    config = InstrumentConfig(
+        wavelength_file=str(wavelengths), integrations=1, **kwargs
+    )
+    return Instrument(SimpleNamespace(forward_model=SimpleNamespace(instrument=config)))
+
+
+def test_noise_file_used_over_default_snr(tmp_path):
+    noise = tmp_path / "noise.txt"
+    np.savetxt(noise, [[300, 0.01, 0.1, 0.02, 0], [2600, 0.01, 0.1, 0.02, 0]])
+    inst = _instrument(tmp_path, parametric_noise_file=str(noise))
+
+    assert inst.config.SNR is not None
+    assert isinstance(inst.noise_model, ParametricNoiseModel)
+
+    meas = np.linspace(1.0, 10.0, 5)
+    expected = 0.01 * np.sqrt(0.1 + meas) + 0.02
+    assert np.allclose(np.diag(inst.Sy(meas, None)), expected**2)
+
+
+def test_default_snr_used_without_noise_file(tmp_path):
+    inst = _instrument(tmp_path)
+
+    assert isinstance(inst.noise_model, SNRNoiseModel)
+    assert inst.noise_model.snr == inst.config.SNR
 
 
 # sample — fast path
