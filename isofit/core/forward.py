@@ -285,29 +285,26 @@ class ForwardModel:
         """
 
         x_surface = x[self.idx_surface]
-        Sa_surface, Sa_surf_inv_norm, Sa_surf_inv_sqrt_norm = self.surface.Sa(
-            x_surface, geom
-        )
+        Sa_surface, Sa_surf_inv, Sa_surf_inv_sqrt = self.surface.Sa(x_surface, geom)
         Sa_atmosphere = self.atmosphere.Sa()
         Sa_instrument = self.instrument.Sa()
         Sa_state = block_diag(
             Sa_surface[:, :], Sa_atmosphere[:, :], Sa_instrument[:, :]
         )
 
-        # per block variance scaling for normalization
-        scale_surface = np.sqrt(np.mean(np.diag(Sa_surface[:, :])))
+        # The surface returns true inverses because its blocks are scaled independently
         scale_atmosphere = np.sqrt(np.mean(np.diag(Sa_atmosphere[:, :])))
         scale_instrument = np.sqrt(np.mean(np.diag(Sa_instrument[:, :])))
 
         # Compute the Sa inv and Sa inv sqrt for measurement
         Sa_inv_state = block_diag(
-            Sa_surf_inv_norm / scale_surface**2,
+            Sa_surf_inv,
             self.atmosphere.Sa_inv_normalized / scale_atmosphere**2,
             self.instrument.Sa_inv_normalized / scale_instrument**2,
         )
 
         Sa_inv_sqrt_state = block_diag(
-            Sa_surf_inv_sqrt_norm / scale_surface,
+            Sa_surf_inv_sqrt,
             self.atmosphere.Sa_inv_sqrt_normalized / scale_atmosphere,
             self.instrument.Sa_inv_sqrt_normalized / scale_instrument,
         )
