@@ -36,8 +36,8 @@ class SurfaceMapping:
     surface_classes = {
         0: "multicomponent_surface",
         1: "glint_model_surface",
-        2: "surface_lut",
-        3: "surface_thermal",
+        2: "lut_surface",
+        3: "thermal_surface",
     }
 
     def __class_getitem__(self, val):
