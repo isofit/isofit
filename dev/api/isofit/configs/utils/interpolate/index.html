@@ -6781,8 +6781,7 @@ folded in first.</p>
 <p>For example <code>A: {^^: [B, C]}</code> with <code>B: {^^: D}</code> yields the precedence
 <code>D &lt; B &lt; C &lt; A</code> (<code>A</code>'s own keys highest, <code>D</code> lowest).</p>
 <p>References may point either at a section in the same file (<code>^^: default</code>) or
-at a section in another file using <code>file:section</code> syntax (<code>^^:
-bases/default.yml:srtmnet</code>). The referenced file may be YAML or JSON. The
+at a section in another file using <code>file:section</code> syntax (<code>^^: bases/default.yml:srtmnet</code>). The referenced file may be YAML or JSON. The
 file portion is resolved relative to <code>base_dir</code> (the directory of the file
 being loaded); a bare <code>file</code> with no <code>:section</code> inherits that file's
 top-level mapping.</p>
