@@ -207,12 +207,8 @@ class Instrument:
         self.wl_init, self.fwhm_init = load_wavelen(config.wavelength_file)
         self.n_chan = len(self.wl_init)
 
-        # Set up Noise model used for Sy
-        if config.SNR is not None:
-            self.model_type = "SNR"
-            self.noise_model = SNRNoiseModel(config.SNR)
-
-        elif config.parametric_noise_file is not None:
+        # Set up Noise model used for Sy. SNR has a default, so noise files go first
+        if config.parametric_noise_file is not None:
             self.model_type = "parametric"
             self.noise_model = ParametricNoiseModel(
                 config.parametric_noise_file, self.wl_init, config.integrations
@@ -227,6 +223,10 @@ class Instrument:
             self.noise_model = NEDTNoiseModel(
                 config.nedt_noise_file, self.wl_init, config.integrations
             )
+
+        elif config.SNR is not None:
+            self.model_type = "SNR"
+            self.noise_model = SNRNoiseModel(config.SNR)
 
         else:
             raise IndexError("Please define the instrument noise.")
