@@ -188,15 +188,33 @@ def invert_algebraic(
     # Now convert to what's scene at the instrument
     L_up = Ls * transup
 
+    # Get background contribution
+    L_bg = fm.calc_rdn_bgrfl(
+        rho_dir_dif=rho_dif_dif,
+        rho_dif_dif=rho_dif_dif,
+        L_dir_dif=L_dir_dif,
+        L_dif_dif=L_dif_dif,
+        L_tot=L_tot,
+        s_alb=sphalb,
+    )
+
     # Resample the components we need to use
     L_atm = fm.instrument.sample(x_instrument, fm.atmosphere.wl, L_atm)
     L_tot = fm.instrument.sample(x_instrument, fm.atmosphere.wl, L_tot)
     sphalb = fm.instrument.sample(x_instrument, fm.atmosphere.wl, sphalb)
     L_up = fm.instrument.sample(x_instrument, fm.atmosphere.wl, L_up)
+    L_bg = fm.instrument.sample(x_instrument, fm.atmosphere.wl, L_bg)
 
     # Now everything should be in hand to do the calculation
-    rdn_solrfl = meas - L_up
-    rfl = 1.0 / (L_tot / (rdn_solrfl - L_atm) + sphalb)
+    rdn_solrfl = meas - L_up - L_bg - L_atm
+    if fm.surface.use_background_rfl:
+        L_target = fm.instrument.sample(
+            x_instrument, fm.atmosphere.wl, L_dir_dir + L_dif_dir
+        )
+        rfl = rdn_solrfl / L_target
+    else:
+        # L_bg = np.ndarray(0s) if not use background
+        rfl = 1.0 / (L_tot / rdn_solrfl + sphalb)
 
     # explicity handle known nan cases - this doesn't handle nans
     # that might appear from the atmosphere directly, as we don't want to
