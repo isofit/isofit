@@ -1442,7 +1442,6 @@ def parse_datestr(fid: str, datestr: str) -> datetime:
 
 
 def get_sensor_metadata_from_fid(sensor: str, fid: str, datestr: str = None):
-    pixel_size = None
     inversion_window_update = []
     if sensor == "ang":
         # parse flightline ID (AVIRIS-NG assumptions)

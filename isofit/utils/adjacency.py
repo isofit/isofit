@@ -108,7 +108,27 @@ def background_reflectance(
     use_slic_rfls=True,
     nodata_value=-9999,
 ):
-    """Aggregates background reflectance term from the presolve."""
+    """
+    Compute an aggregates background reflectance term from a forward model and assumed atmosphere.
+
+    Args:
+        input_radiance: Path to the radiance file
+        input_loc: Path to the location file
+        input_obs: Path to the observation file
+        config_path: Path to the isofit config to build forward model
+        lbl_path: Path to the segmentation (_lbl) file
+        atm_path: Path to the atmosphere file
+        subs_state_path: Path to the superpixel state file
+        mean_altitude_km: Mean altitude of the sensor in the image (in kilometers)
+        mean_elevation_km: Mean elevation of the scene (in kilometers)
+        pixel_size: Scene average pixel size (in kilimeters)
+        smoothing_sigma: Smoothing sigma for the atmospheric interpolation
+        n_cores: Number of cores to process on
+        log_level: Logging level (default: INFO)
+        log_file: Path to the log file (default: None)
+        use_slic_rfls: Boolean flag to tell program to run with per-pixel algebraic line solve or the superpixel solution provided.
+        nodata_value: Fill value for output cube (default: -9999)
+    """
 
     # Assumed adjacency range of satellite [km]
     R_SAT = 1.0
@@ -197,6 +217,12 @@ def background_reflectance(
         rfl_samples = subs_state[:, 0, fm.idx_surf_rfl]
         bg_rfl[:, :, :] = np.squeeze(rfl_samples[labels, :])
 
+    # For nodata regions, assume the mean of the image
+    bg_rfl[np.any(bg_rfl == nodata_value, axis=-1), :] = np.nan
+    bg_rfl[:] = np.where(
+        np.isnan(bg_rfl), np.nanmean(bg_rfl, axis=(0, 1), keepdims=True), bg_rfl
+    )
+
     # For now, this applies a uniform window average based on adjacency range.
     kernel_diameter = int(np.ceil(2 * np.max(adj_range) / pixel_size + 1))
     bg_rfl[:, :, :] = uniform_filter(
@@ -240,7 +266,6 @@ def background_reflectance(
     "--use_slic_rfls",
     help="strategy for base reflectance cube",
     is_flag=True,
-    default=True,
 )
 @click.option(
     "--nodata_value", help="expected no-data value", type=int, default=-9999.0
