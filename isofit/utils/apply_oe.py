@@ -936,7 +936,6 @@ def apply_oe(
                     smoothing_sigma=atm_sigma,
                     use_slic_rfls=True,
                     nodata_value=-9999,
-                    chunksize=CHUNKSIZE,
                     logging_level=logging_level,
                     log_file=log_file,
                     n_cores=n_cores,
