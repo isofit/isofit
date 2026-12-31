@@ -121,7 +121,7 @@ def background_reflectance(
         subs_state_path: Path to the superpixel state file
         mean_altitude_km: Mean altitude of the sensor in the image (in kilometers)
         mean_elevation_km: Mean elevation of the scene (in kilometers)
-        pixel_size: Scene average pixel size (in kilimeters)
+        pixel_size: Scene average pixel size (in kilometers)
         smoothing_sigma: Smoothing sigma for the atmospheric interpolation
         n_cores: Number of cores to process on
         log_level: Logging level (default: INFO)
@@ -245,7 +245,9 @@ def background_reflectance(
 @click.argument("subs_state_path")
 @click.argument("mean_altitude_km")
 @click.argument("mean_elevation_km")
-@click.option("--pixel_size", type=float)
+@click.option(
+    "--pixel_size", type=float, help="Scene average pixel size (in kilometers)"
+)
 @click.option(
     "--atm_sigma",
     "-as",
