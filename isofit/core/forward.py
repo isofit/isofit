@@ -84,6 +84,16 @@ class ForwardModel:
             self.full_config.forward_model.surface.surface_category == "lut_surface"
         )
 
+        # Block cos_i retrieval for 3c case
+        if (
+            self.is_lut_surface
+            and self.surface.terrain_style
+            and not self.atmosphere.multipart_transmittance
+        ):
+            raise ValueError(
+                "Multipart transmittance in atmospheric radiative transfer must be used to solve local illumination angle."
+            )
+
         # Check to see if using supported calibration surface model
         if self.surface.n_wl != len(self.atmosphere.wl) or not np.all(
             np.isclose(self.surface.wl, self.atmosphere.wl, atol=0.01)
