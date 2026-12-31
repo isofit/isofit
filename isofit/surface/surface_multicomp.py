@@ -100,6 +100,7 @@ class MultiComponentSurface(Surface):
         # Cache some important computations
         self.Covs, self.Cinvs, self.mus = [], [], []
         self.Sa_inv_normalized, self.Sa_inv_sqrt_normalized = [], []
+        self.Sa_norm_scale = []
         nprefix = self.idx_lamb[0]
         nsuffix = len(self.statevec_names) - self.idx_lamb[-1] - 1
         for i in range(self.n_comp):
@@ -114,8 +115,9 @@ class MultiComponentSurface(Surface):
                 self.component_covs[i],
                 np.zeros((nsuffix, nsuffix)),
             )
-            Cov_normalized = Cov_full / np.mean(np.diag(Cov_full))
-            Cinv_normalized, Cinv_sqrt_normalized = svd_inv_sqrt(Cov_normalized)
+            Cov_scale = np.mean(np.diag(Cov_full))
+            Cinv_normalized, Cinv_sqrt_normalized = svd_inv_sqrt(Cov_full / Cov_scale)
+            self.Sa_norm_scale.append(Cov_scale)
             self.Sa_inv_normalized.append(Cinv_normalized)
             self.Sa_inv_sqrt_normalized.append(Cinv_sqrt_normalized)
 
@@ -177,41 +179,44 @@ class MultiComponentSurface(Surface):
 
         return closest
 
+    def prior_norm(self, x_surface, geom):
+        """Reflectance norm that scales the prior mean and covariance.
+
+        Taken from the first guess when geom holds one, so that the prior stays
+        constant during an inversion. Otherwise calculated at x_surface.
+        """
+        lamb = self.calc_lamb(getattr(geom, "x_surf_init", x_surface), geom)
+
+        return self.norm(lamb[self.idx_ref])
+
     def xa(self, x_surface, geom):
-        """Mean of prior distribution, calculated at state x. We find
-        the covariance in a normalized space (normalizing by z) and then un-
-        normalize the result for the calling function. This always uses the
+        """Mean of prior distribution. The component mean is defined in a
+        normalized space and is scaled by prior_norm. This always uses the
         Lambertian (non-specular) version of the surface reflectance."""
 
-        lamb = self.calc_lamb(x_surface, geom)
-        lamb_ref = lamb[self.idx_ref]
         mu = np.zeros(self.n_state)
         ci = self.component(x_surface, geom)
         lamb_mu = self.component_means[ci]
-        lamb_mu = lamb_mu * self.norm(lamb_ref)
+        lamb_mu = lamb_mu * self.prior_norm(x_surface, geom)
         mu[self.idx_lamb] = lamb_mu
 
         return mu
 
     def Sa(self, x_surface, geom):
-        """Covariance of prior distribution, calculated at state x. We find
-        the covariance in a normalized space (normalizing by z) and then un-
-        normalize the result for the calling function."""
+        """Prior covariance, with its inverse and inverse square root."""
 
-        lamb = self.calc_lamb(x_surface, geom)
-        lamb_ref = lamb[self.idx_ref]
         ci = self.component(x_surface, geom)
         Cov = self.component_covs[ci]
-        Sa_unnormalized = Cov * (self.norm(lamb_ref) ** 2)
+        norm2 = self.prior_norm(x_surface, geom) ** 2
+        Sa_unnormalized = Cov * norm2
 
-        # select the Sa inverse from the list of components
-        Sa_inv_normalized = self.Sa_inv_normalized[ci]
-        Sa_inv_sqrt_normalized = self.Sa_inv_sqrt_normalized[ci]
+        # The cached inverses are of Cov / Sa_norm_scale, so undo that scale and the norm
+        scale = self.Sa_norm_scale[ci] * norm2
+        Sa_inv = self.Sa_inv_normalized[ci] / scale
+        Sa_inv_sqrt = self.Sa_inv_sqrt_normalized[ci] / np.sqrt(scale)
 
-        # If there are no other state vector elements, we're done.
         if len(self.statevec_names) == len(self.idx_lamb):
-
-            return Sa_unnormalized, Sa_inv_normalized, Sa_inv_sqrt_normalized
+            return Sa_unnormalized, Sa_inv, Sa_inv_sqrt
 
         # Embed into a larger state vector covariance matrix
         nprefix = self.idx_lamb[0]
@@ -220,7 +225,7 @@ class MultiComponentSurface(Surface):
         Cov_suffix = np.zeros((nsuffix, nsuffix))
         Sa_unnormalized = block_diag(Cov_prefix, Sa_unnormalized, Cov_suffix)
 
-        return Sa_unnormalized, Sa_inv_normalized, Sa_inv_sqrt_normalized
+        return Sa_unnormalized, Sa_inv, Sa_inv_sqrt
 
     def fit_params(self, rfl_meas, geom, *args):
         """Given a reflectance estimate, fit a state vector."""

@@ -103,11 +103,11 @@ class GlintModelSurface(MultiComponentSurface):
         self.sun_glint_mean = sun_glint.prior_mean
         self.sun_glint_sigma = (sun_glint.prior_sigma) ** 2
 
-        # Compute and and cache normalized Sa inversions for glint case
         Cov = np.array([[self.sky_glint_sigma, 0], [0, self.sun_glint_sigma]])
-        self.Sa_inv_glint, self.Sa_inv_sqrt_glint = svd_inv_sqrt(
-            Cov / np.mean(np.diag(Cov))
-        )
+        Cov_scale = np.mean(np.diag(Cov))
+        Cinv, Cinv_sqrt = svd_inv_sqrt(Cov / Cov_scale)
+        self.Sa_inv_glint = Cinv / Cov_scale
+        self.Sa_inv_sqrt_glint = Cinv_sqrt / np.sqrt(Cov_scale)
         # Check for fwhm, if not in surface -> use instrument
         if not len(self.fwhm):
             q = np.loadtxt(full_config.forward_model.instrument.wavelength_file)
@@ -158,23 +158,18 @@ class GlintModelSurface(MultiComponentSurface):
         return mu
 
     def Sa(self, x_surface, geom):
-        """Covariance of prior distribution, calculated at state x.  We find
-        the covariance in a normalized space (normalizing by z) and then un-
-        normalize the result for the calling function."""
+        """Prior covariance at state x, with its inverse and inverse square root."""
 
-        Sa_unnormalized, Sa_inv_normalized, Sa_inv_sqrt_normalized = (
-            MultiComponentSurface.Sa(self, x_surface, geom)
+        Sa_unnormalized, Sa_inv, Sa_inv_sqrt = MultiComponentSurface.Sa(
+            self, x_surface, geom
         )
         Sa_unnormalized[self.sun_glint_ind, self.sun_glint_ind] = self.sun_glint_sigma
         Sa_unnormalized[self.sky_glint_ind, self.sky_glint_ind] = self.sky_glint_sigma
 
-        # Append normalized Sa inv and sqrt from glint model
-        Sa_inv_normalized = block_diag(Sa_inv_normalized, self.Sa_inv_glint)
-        Sa_inv_sqrt_normalized = block_diag(
-            Sa_inv_sqrt_normalized, self.Sa_inv_sqrt_glint
-        )
+        Sa_inv = block_diag(Sa_inv, self.Sa_inv_glint)
+        Sa_inv_sqrt = block_diag(Sa_inv_sqrt, self.Sa_inv_sqrt_glint)
 
-        return Sa_unnormalized, Sa_inv_normalized, Sa_inv_sqrt_normalized
+        return Sa_unnormalized, Sa_inv, Sa_inv_sqrt
 
     def fit_params(self, rfl_meas, geom, *args):
         """Given a reflectance estimate and one or more emissive parameters,

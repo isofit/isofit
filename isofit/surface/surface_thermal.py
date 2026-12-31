@@ -71,11 +71,11 @@ class ThermalSurface(MultiComponentSurface):
 
         self.emissivity_for_surface_T_init = config.emissivity_for_surface_T_init
 
-        # Compute and and cache normalized Sa inversions for thermal case
         Cov = np.array([[self.surface_T_prior_sigma_degK**2]])
-        self.Sa_inv_thermal, self.Sa_inv_sqrt_thermal = svd_inv_sqrt(
-            Cov / np.mean(np.diag(Cov))
-        )
+        Cov_scale = np.mean(np.diag(Cov))
+        Cinv, Cinv_sqrt = svd_inv_sqrt(Cov / Cov_scale)
+        self.Sa_inv_thermal = Cinv / Cov_scale
+        self.Sa_inv_sqrt_thermal = Cinv_sqrt / np.sqrt(Cov_scale)
 
     def xa(self, x_surface, geom):
         """Mean of prior distribution, calculated at state x.  We find
@@ -90,20 +90,17 @@ class ThermalSurface(MultiComponentSurface):
     def Sa(self, x_surface, geom):
         """Covariance of prior distribution, calculated at state x."""
 
-        Sa_unnormalized, Sa_inv_normalized, Sa_inv_sqrt_normalized = (
-            MultiComponentSurface.Sa(self, x_surface, geom)
+        Sa_unnormalized, Sa_inv, Sa_inv_sqrt = MultiComponentSurface.Sa(
+            self, x_surface, geom
         )
         Sa_unnormalized[self.surf_temp_ind, self.surf_temp_ind] = (
             self.surface_T_prior_sigma_degK**2
         )
 
-        # Append normalized Sa inv and sqrt from thermal model
-        Sa_inv_normalized = block_diag(Sa_inv_normalized, self.Sa_inv_thermal)
-        Sa_inv_sqrt_normalized = block_diag(
-            Sa_inv_sqrt_normalized, self.Sa_inv_sqrt_thermal
-        )
+        Sa_inv = block_diag(Sa_inv, self.Sa_inv_thermal)
+        Sa_inv_sqrt = block_diag(Sa_inv_sqrt, self.Sa_inv_sqrt_thermal)
 
-        return Sa_unnormalized, Sa_inv_normalized, Sa_inv_sqrt_normalized
+        return Sa_unnormalized, Sa_inv, Sa_inv_sqrt
 
     def fit_params(self, rfl_meas, geom, *args):
         """Given a reflectance estimate, find the surface reflectance"""

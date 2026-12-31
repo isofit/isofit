@@ -342,6 +342,10 @@ class Inversion:
             # Find the full state vector with bounds checked
             x = self.full_statevector(x0)
 
+            # Record initialization state, which sets the surface prior
+            geom.x_surf_init = x[self.fm.idx_surface]
+            geom.x_atmosphere_init = x[self.fm.idx_atmosphere]
+
             # Update pixel-specific priors based on initial state and others
             if len(self.pixel_heuristic_priors):
                 (xa, Sa, Sa_inv, Sa_inv_sqrt) = self.fm.heuristic_prior_update(x, geom)
@@ -355,10 +359,6 @@ class Inversion:
             # is not blank)
             if len(self.inds_preseed) > 0:
                 x0[self.inds_preseed] = combo
-
-            # Record initializaation state
-            geom.x_surf_init = x[self.fm.idx_surface]
-            geom.x_atmosphere_init = x[self.fm.idx_atmosphere]
 
             # Seps is the covariance of "observation noise" including both
             # measurement noise from the instrument as well as variability due to
