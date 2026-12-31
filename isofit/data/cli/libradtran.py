@@ -1,5 +1,5 @@
 """
-Downloads LibRadTran from https://www.libradtran.org/download/libRadtran-2.0.6.tar.gz
+Downloads LibRadTran from https://www.libradtran.org/download/history/libRadtran-2.0.6.tar.gz
 """
 
 import shutil
@@ -87,7 +87,7 @@ def build(directory):
 
 def download(path=None, overwrite=False, **_):
     """
-    Downloads LibRadTran from https://www.libradtran.org/download/libRadtran-2.0.6.tar.gz.
+    Downloads LibRadTran from https://www.libradtran.org/download/history/libRadtran-2.0.6.tar.gz.
 
     Parameters
     ----------
@@ -186,7 +186,7 @@ def update(check=False, **kwargs):
 @shared.check
 def download_cli(**kwargs):
     """\
-    Downloads LibRadTran from https://www.libradtran.org/download/libRadtran-2.0.6.tar.gz. Only HDF5 versions are supported at this time.
+    Downloads LibRadTran from https://www.libradtran.org/download/history/libRadtran-2.0.6.tar.gz. Only HDF5 versions are supported at this time.
 
     \b
     Run `isofit download paths` to see default path locations.
