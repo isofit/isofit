@@ -563,12 +563,12 @@ def load_prebuilt_surface(
 
     # Find any relevant geometry indices
     # This assumes LUT is in units of degrees for geometry
-    sza_idx = lut_names.index("solar_zenith") if "solar_zenith" in lut_names else None
+    sza_idx = lut_names.index("SOLAR_ZENITH") if "SOLAR_ZENITH" in lut_names else None
     vza_idx = (
-        lut_names.index("observer_zenith") if "observer_zenith" in lut_names else None
+        lut_names.index("OBSERVER_ZENITH") if "OBSERVER_ZENITH" in lut_names else None
     )
     raa_idx = (
-        lut_names.index("relative_azimuth") if "relative_azimuth" in lut_names else None
+        lut_names.index("RELATIVE_AZIMUTH") if "RELATIVE_AZIMUTH" in lut_names else None
     )
 
     # Set default priors and optimization params on load,
