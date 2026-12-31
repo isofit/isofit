@@ -164,8 +164,6 @@ LibRadTran directory not found: {self.libradtran}. Please use one of the followi
         self.modtran_surf = self.template[0]["MODTRANINPUT"]["SURFACE"]
         self.modtran_atmos = self.template[0]["MODTRANINPUT"]["ATMOSPHERE"]
 
-        self.atmosphere_type = self.modtran_atmos["M1"]
-        self.day_of_year = self.modtran_geom["IDAY"]
         self.nstr = self.template[0]["MODTRANINPUT"]["RTOPTIONS"]["NSTR"]
 
         atmos = self.atmosphere_type.strip().lower()
@@ -217,7 +215,7 @@ LibRadTran directory not found: {self.libradtran}. Please use one of the followi
         # apply ESD correction
         self.esd = load_esd()
         irr_ref = self.esd[200, 1]
-        irr_cur = self.esd[self.day_of_year - 1, 1]
+        irr_cur = self.esd[self.dayofyear - 1, 1]
         solar_irr = solar_irr * irr_ref**2 / irr_cur**2
 
         # stash this for other calcs (in sensor grid)
