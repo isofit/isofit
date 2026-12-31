@@ -12,7 +12,7 @@ from isofit.data.download import download_file, prepare_output, untar
 ESSENTIAL = False
 Version = "libRadtran-2.0.6"
 CMD = "libradtran"
-URL = f"https://www.libradtran.org/download/{Version}.tar.gz"
+URL = f"https://www.libradtran.org/download/history/{Version}.tar.gz"
 
 
 def fix_paths(directory):
